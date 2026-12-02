@@ -55,9 +55,18 @@ const standalone = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruta16 · Planner (prototipo)</title>
+<title>Ruta16 · Vuestro primer gran viaje (demo)</title>
+<meta name="description" content="Planifica tu primer viaje sin adultos con 16 o 17 años: destinos, transporte, alojamiento y planes que valen para tu edad, cada norma con su fuente y el papeleo claro para tu familia. Demo de un proyecto de emprendimiento.">
+<meta name="theme-color" content="#5B3DF5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruta16">
+<meta property="og:title" content="Ruta16 · Vuestro primer gran viaje">
+<meta property="og:description" content="Destinos, transporte y planes que valen para 16 y 17 años, con cada norma y su fuente. Demo: no reserva ni cobra nada.">
+<meta property="og:image" content="https://goliveit-ruta16.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<noscript><p style="padding:24px;font-family:system-ui">Ruta16 necesita JavaScript para funcionar. Activadlo en el navegador y recargad la página.</p></noscript>
 ${body}
 </body>
 </html>

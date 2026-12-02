@@ -382,3 +382,20 @@ Cada decisión dice quién la tomó, con qué evidencia y qué la haría cambiar
 - **Estética:** fondo blanco, violeta del logo, amarillo y coral en detalles; portada con postales, subrayado amarillo que se dibuja, sello «Hecho para 16 y 17 años», ♥ que late al guardar e iconos que se mueven al pasar el ratón. Respeta «reducir movimiento».
 - **Comprobado:** pruebas sin errores (solo el aviso del conector de vuelos apagado), capturas reales en escritorio (1440 px) y móvil (390 px) sin desbordes.
 - Rama `rediseno-v3` (sale de `rediseno-ruta16`). Publicado en goliveit-ruta16.netlify.app (Netlify guarda la versión anterior por si hay que volver).
+
+## D-43. Rediseño v4: portada, animaciones y versión final de la web (02/12/2026)
+
+- **Alberto:** le gusta la v3, pero falta una portada, muchas más animaciones y dejarla como versión final, completa, copiando de webs de referencia lo que nos falte; después, subirla a Netlify.
+- **Webs de referencia (patrones, no su aspecto ni sus textos):**
+  - Polarsteps: portada a pantalla completa con foto y cabecera flotante en forma de píldora;
+  - Hostelworld: buscador grande en la portada, pegatinas flotantes y franja de cifras;
+  - Wanderlog y Airbnb: carrusel de destinos, preguntas frecuentes y cierre con llamada a la acción.
+- **Qué se añade:**
+  - **Portada** propia a pantalla completa: fotos de destinos que se van cambiando con zoom lento, «Vuestro primer gran viaje, a Lisboa/Roma/París…» con la ciudad animada, buscador grande (salida, fecha, días y pasta → «¡Vamos!»), pegatinas flotantes, crédito de cada foto y cinta amarilla con destinos.
+  - **Dos vistas** con historial del navegador: portada (con todas las secciones) y explorador (lista + mapa). «Atrás» funciona y los enlaces de la cabecera llevan a cada sitio.
+  - **Secciones nuevas:** cifras (destinos, normas con fuente y ciudades de salida, calculadas con los datos reales), «Destinos que os pegan» (carrusel calculado con vuestro grupo), «¿Qué os apetece?» (tipos de viaje que abren el explorador ya filtrado), preguntas frecuentes, cierre «¿Listos?» y pie completo con aviso legal, privacidad, cookies, botón para borrar lo guardado y botón para pausar animaciones.
+  - **Animaciones:** pantalla de carga, títulos que suben palabra a palabra, línea de ruta que se dibuja en «Cómo funciona», brillo en el Pase, tarjetas que se inclinan con el ratón, tipos de viaje que se rellenan desde el cursor, ondas al pulsar, confeti al guardar un destino, aviso «Buscando viajes…» y tarjetas en cascada, cabecera que se esconde al bajar, barra de progreso, botón de volver arriba con anillo y transición entre vistas.
+  - **Versión final:** título y descripción para buscadores, imagen para compartir en redes (`og.png`), página 404 propia, enlace «Saltar al contenido» y aviso si no hay JavaScript. Ficheros de la web en `70 Prototipo/web/`.
+- **Reglas que se mantienen:** no hay opiniones ni valoraciones inventadas (las webs de referencia ponen testimonios; aquí no); precios «orientativos» y «ejemplo»; las preguntas frecuentes solo dicen lo que ya estaba en la demo (Pase 19,99 € del modelo del equipo, reservas de un adulto en cada web, nada de asesoría legal); privacidad y cookies describen lo que hace la demo de verdad (almacenamiento local, Google Fonts y OpenFreeMap, sin analítica). Todo lo que se mueve respeta «reducir movimiento» y el botón de pausa.
+- **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado); capturas en escritorio (1440 px), tableta (820 px) y móvil (390 px) sin desbordes y sin errores de JavaScript. El aviso «Buscando viajes…» no sale en las capturas sin ventana (el mapa retrasa el dibujo), aunque el código lo activa bien.
+- Rama `rediseno-v4`, fusionada con `main`. Publicado en goliveit-ruta16.netlify.app.

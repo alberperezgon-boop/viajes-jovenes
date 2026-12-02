@@ -192,3 +192,5 @@ Una entrada por sesión de trabajo: qué se hizo, qué se aprendió y qué queda
 - **26/11 — D-42:** rediseño v3 con el funcionamiento de un buscador de viajes (píldora de búsqueda, categorías con icono, tarjetas con ♥ y nota, mapa con precios, ficha con datos clave y botón «Mapa» en el móvil), con la identidad de Ruta16 y las funciones de Corner. Pruebas sin errores. Rama `rediseno-v3`.
 
 - **26/11:** `rediseno-v3` fusionada con `main` (avance rápido, incluye D-40 y D-41). Pruebas sin errores en `main`. Artefacto del Planner actualizado (versión 31).
+
+- **02/12 — D-43:** rediseño v4 «versión final»: portada a pantalla completa con fotos y buscador, vistas portada/explorador con «Atrás», secciones nuevas (cifras, destinos que os pegan, tipos de viaje, preguntas frecuentes, cierre y pie con legal), muchas animaciones, imagen para redes y página 404. Pruebas sin errores en escritorio, tableta y móvil. Fusionado con `main`, publicado en Netlify y artefacto actualizado.
