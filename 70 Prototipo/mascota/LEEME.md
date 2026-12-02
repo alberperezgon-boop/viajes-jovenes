@@ -26,6 +26,14 @@ Un viajero pequeño, curioso y un poco torpe que vive dentro de la web. Es decor
 - `ubicaciones`: dónde puede vivir, por vista (`inicio`, `lista` o `ficha`). `ancla` es el elemento donde se apoya, `linea` el borde (`arriba`, `abajo` o `base` para los separadores dibujados), `x` el tramo horizontal permitido, `minAncho` el ancho mínimo de pantalla, `tinta: light` para fondos oscuros, `suelo` para dibujarle un trocito de suelo y `contenedor` si el ancla recorta lo que sale de ella.
 - `contextos`: posturas según la pestaña de la ficha (transporte → esperando el tren o con un avión de papel; dormir → descansando; papeleo → revisando papeles…). En el modo padres no sale.
 
+## Lo divertido (v6, D-45)
+
+- **Más reacciones al pulsarla**: da una vuelta, pega un salto con «!», se pone a bailar con notas, tropieza y se levanta sacudiéndose, y se le vuela la gorra. Están en `reaccionesExtra`, según lo que toca el suelo (de pie tiene todas; sentado, solo el salto y la gorra).
+- **Se puede arrastrar** con el ratón o el dedo: patalea en el aire y, al soltarla, vuelve a su sitio con un rebote y se marea un poco (estrellitas). Nunca se queda en otro sitio.
+- **Reacciona a lo que pasa en la web**: celebra con un corazón cuando guardáis un destino o mandáis «llegamos bien», baila cuando se aprueba la reserva, da un salto cuando buscáis, y si bajáis muy rápido se le vuela la gorra. Cada una, como mucho una vez cada 15 s, y solo si se ve en pantalla.
+- **Secreto**: escribid «ruta16» en cualquier parte que no sea un campo de texto y se pone a bailar.
+- **De noche** (de 23:00 a 7:00, con la hora del dispositivo) es más fácil encontrarla dormida.
+
 ## Reglas que cumple
 
 - En cada carga elige ubicación y postura al azar y no repite la última combinación (se guarda solo eso, en `sessionStorage`). Durante la visita no cambia de sitio salvo en una reacción breve.

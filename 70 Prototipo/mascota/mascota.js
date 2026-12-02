@@ -8,8 +8,8 @@ var TravelMascot = (function () {
   "use strict";
   var COL = { ink: "#1B1930", light: "#FFFFFF", cap: "#5B3DF5", pack: "#FFD84D", acc: "#E2493A", paper: "#FFFFFF", rain: "#8E8AA6" };
   var LEN = { torso: 22, neck: 1.6, r: 7, up: 12, fo: 11, th: 14, sh: 14, foot: 3.4 };
-  var NUM = ["t", "h", "ab1", "ab2", "af1", "af2", "lb1", "lb2", "lf1", "lf2", "gx", "gy", "dx", "dy", "rot", "sq", "tip", "ps", "pr"];
-  var BASE = { t: 0, h: 0, ab1: -8, ab2: 6, af1: 8, af2: 8, lb1: -5, lb2: 0, lf1: 5, lf2: 0, gx: 0, gy: 0, dx: 0, dy: 0, rot: 0, sq: 1, tip: 0, ps: 1, pr: 0, f: 1, eyes: "open", props: [], contact: "pies", flip: false, pack: true };
+  var NUM = ["t", "h", "ab1", "ab2", "af1", "af2", "lb1", "lb2", "lf1", "lf2", "gx", "gy", "dx", "dy", "rot", "sq", "tip", "ps", "pr", "sx"];
+  var BASE = { t: 0, h: 0, ab1: -8, ab2: 6, af1: 8, af2: 8, lb1: -5, lb2: 0, lf1: 5, lf2: 0, gx: 0, gy: 0, dx: 0, dy: 0, rot: 0, sq: 1, tip: 0, ps: 1, pr: 0, sx: 1, cap: true, f: 1, eyes: "open", props: [], contact: "pies", flip: false, pack: true };
   var uid = 0;
   var rad = function (d) { return d * Math.PI / 180; };
   var n = function (v) { return Math.round(v * 10) / 10; };
@@ -121,6 +121,21 @@ var TravelMascot = (function () {
     } else if (name === "pack-ground") {
       var lying = p.t <= -60, pg = lying ? [J.H[0] - f * 2, ground - 6.5] : [J.P[0] + f * 16, ground - 7]; pt([pg[0] - 5, pg[1] - 7]); pt([pg[0] + 5, ground]);
       out += '<rect x="' + n(pg[0] - 5) + '" y="' + n(pg[1] - 6) + '" width="10" height="13" rx="2.5" fill="' + C.pack + '" ' + sw + '/><path d="M' + n(pg[0] - 5) + " " + n(pg[1] - 1) + "h10" + '" stroke="' + ink + '" stroke-width="1"/>';
+    } else if (name === "exclaim") {
+      var x0e = inHead(J, 12, 3); pt([x0e[0], x0e[1] - 7]);
+      out += '<path d="M' + n(x0e[0]) + " " + n(x0e[1] - 7) + "l-0.4 6" + '" stroke="' + ink + '" stroke-width="2" stroke-linecap="round"/><circle cx="' + n(x0e[0] - 0.5) + '" cy="' + n(x0e[1] + 2.2) + '" r="1" fill="' + ink + '"/>';
+    } else if (name === "notes") {
+      var nb = inHead(J, 6, 9);
+      [[0, 0, 1], [7 * f, -8, -1]].forEach(function (o) { var x = nb[0] + o[0], y = nb[1] + o[1]; pt([x, y - 8]); out += '<path d="M' + n(x) + " " + n(y) + "v-7l4 -1.5v2" + '" stroke="' + ink + '" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="' + n(x - 1.4) + '" cy="' + n(y + 0.3) + '" rx="1.8" ry="1.3" fill="' + ink + '"/>'; });
+    } else if (name === "stars") {
+      var hc = inHead(J, 10, 0);
+      [[-8, 0], [0, -4], [8, 0]].forEach(function (o) { var c = [hc[0] + o[0], hc[1] + o[1]]; pt([c[0], c[1] - 3]); out += '<path d="M' + n(c[0]) + " " + n(c[1] - 2.6) + "v5.2M" + n(c[0] - 2.6) + " " + n(c[1]) + "h5.2M" + n(c[0] - 1.8) + " " + n(c[1] - 1.8) + "l3.6 3.6M" + n(c[0] + 1.8) + " " + n(c[1] - 1.8) + "l-3.6 3.6" + '" stroke="' + C.acc + '" stroke-width="1.1" stroke-linecap="round"/>'; });
+    } else if (name === "heart") {
+      var hh = inHead(J, 13, 2); pt([hh[0], hh[1] - 5]);
+      out += '<path d="M' + n(hh[0]) + " " + n(hh[1] + 3.5) + "C" + n(hh[0] - 6) + " " + n(hh[1] - 1) + " " + n(hh[0] - 3) + " " + n(hh[1] - 6) + " " + n(hh[0]) + " " + n(hh[1] - 3) + "C" + n(hh[0] + 3) + " " + n(hh[1] - 6) + " " + n(hh[0] + 6) + " " + n(hh[1] - 1) + " " + n(hh[0]) + " " + n(hh[1] + 3.5) + 'Z" fill="' + C.acc + '" stroke="' + ink + '" stroke-width="1.2"/>';
+    } else if (name === "sweat") {
+      var sw0 = inHead(J, 4, -6);
+      out += '<path d="M' + n(sw0[0]) + " " + n(sw0[1] - 3) + "q-2 3 0 4.4q2 -1.4 0 -4.4z" + '" fill="#9CC9FF" stroke="' + ink + '" stroke-width="0.8"/>';
     } else if (name === "watch") {
       var wr = J.Hf; out += '<circle cx="' + n(wr[0]) + '" cy="' + n(wr[1]) + '" r="1.7" fill="' + C.paper + '" ' + sw + "/>";
     }
@@ -158,9 +173,16 @@ var TravelMascot = (function () {
     var dome = [], th;
     for (th = -100; th <= 82; th += 14) dome.push(inHead(J, Math.cos(rad(th)) * (LEN.r + 0.5), Math.sin(rad(th)) * (LEN.r + 0.5)));
     var b1 = inHead(J, Math.cos(rad(80)) * (LEN.r + 0.5), Math.sin(rad(80)) * (LEN.r + 0.5));
-    body += '<path d="' + curve(dome, false) + 'Z" fill="' + C.cap + '" stroke="' + ink + '" stroke-width="2" stroke-linejoin="round"/>';
     var brim = add(add(b1, J.hv, 6.2), J.hu, -0.9); bb.push(brim);
-    body += '<path d="M' + P2(b1) + "L" + P2(brim) + '" stroke="' + ink + '" stroke-width="2.8" stroke-linecap="round"/>';
+    if (p.cap !== false) {
+      body += '<path d="' + curve(dome, false) + 'Z" fill="' + C.cap + '" stroke="' + ink + '" stroke-width="2" stroke-linejoin="round"/>';
+      body += '<path d="M' + P2(b1) + "L" + P2(brim) + '" stroke="' + ink + '" stroke-width="2.8" stroke-linecap="round"/>';
+    } else {
+      // la gorra vuela un poco por encima de la cabeza
+      var lift = function (q) { return [q[0] - f * 4, q[1] - 13]; };
+      body += '<g transform="rotate(' + (-22 * f) + " " + P2(lift(J.H)) + ')"><path d="' + curve(dome.map(lift), false) + 'Z" fill="' + C.cap + '" stroke="' + ink + '" stroke-width="2" stroke-linejoin="round"/><path d="M' + P2(lift(b1)) + "L" + P2(lift(brim)) + '" stroke="' + ink + '" stroke-width="2.8" stroke-linecap="round"/></g>';
+      bb.push(lift([J.H[0], J.H[1] - LEN.r]));
+    }
     if (props.indexOf("sunglasses") < 0) {
       var gx = Math.max(-1.6, Math.min(1.4, p.gx || 0)), gy = Math.max(-1.3, Math.min(1.3, p.gy || 0));
       [1.4, 4.4].forEach(function (b) {
@@ -181,7 +203,8 @@ var TravelMascot = (function () {
   /* Dibujo completo con transformaciones. ox fija el punto de contacto en x (para que no baile). */
   function render(p, C, ox) {
     var F = figure(p, C), cx = ox == null ? (p.contact === "pies" ? (F.J.Fb[0] + F.J.Ff[0]) / 2 : F.J.P[0]) : ox;
-    var t = "translate(" + n(p.dx) + " " + n(p.dy) + ") rotate(" + n(p.rot) + ") scale(1 " + n((p.sq || 1) * (p.flip ? -1 : 1)) + ")";
+    var sx = p.sx == null ? 1 : p.sx; if (Math.abs(sx) < 0.04) sx = sx < 0 ? -0.04 : 0.04;
+    var t = "translate(" + n(p.dx) + " " + n(p.dy) + ") rotate(" + n(p.rot) + ") scale(" + n(sx) + " " + n((p.sq || 1) * (p.flip ? -1 : 1)) + ")";
     return { svg: '<g transform="' + t + '"><g transform="translate(' + n(-cx) + " " + n(-F.ground) + ')">' + F.svg + "</g></g>", ox: cx, F: F };
   }
   function box(p, C) {
@@ -213,9 +236,16 @@ var TravelMascot = (function () {
     cross: [[{ ab1: 35, ab2: 112, af1: 40, af2: 108, h: -6, look: true }, 260], [null, 1000]],
     hideLong: [[{ dy: 74, eyes: "closed" }, 300], [null, 900], [{ dy: 0, eyes: "open", look: true }, 360]],
     sign: [[{ af1: 160, af2: 10, props: ["sign"], look: true }, 280], [null, 1300]],
+    spin: [[{ sx: 0, dy: -4, eyes: "wide" }, 150], [{ sx: -1, dy: -5 }, 150], [{ sx: 0, dy: -4 }, 150], [{ sx: 1, dy: 0 }, 160]],
+    hop: [[{ dy: -12, sq: 1.04, ab1: 30, af1: 40, props: ["exclaim"], eyes: "wide" }, 170], [{ dy: 0, sq: 0.94 }, 150], [{ sq: 1 }, 120], [null, 300]],
+    dance: [[{ ab1: 150, af1: 40, af2: 90, lb1: -14, lf1: 20, rot: -4, props: ["notes"] }, 200], [{ ab1: 40, ab2: 90, af1: 150, af2: 0, lb1: 14, lf1: -10, rot: 4 }, 200], [{ ab1: 150, ab2: 0, af1: 40, af2: 90, lb1: -14, lf1: 20, rot: -4 }, 200], [{ ab1: 40, ab2: 90, af1: 150, af2: 0, lb1: 14, lf1: -10, rot: 4 }, 200], [{ rot: 0, sx: -1 }, 180], [{ sx: 1 }, 180]],
+    trip: [[{ rot: 18, ab1: 120, af1: 140, eyes: "wide", lf1: 40 }, 160], [{ rot: 74, dy: -2, eyes: "closed", props: ["stars"] }, 220], [null, 450], [{ rot: 20, dy: 0, props: ["stars"] }, 300], [{ rot: -3, ab1: 20, af1: -10, props: [] }, 160], [{ rot: 3, ab1: -20, af1: 20 }, 140], [{ rot: 0 }, 120]],
+    cheer: [[{ dy: -9, ab1: 165, af1: 170, ab2: 5, af2: -5, props: ["heart"], eyes: "wide" }, 180], [{ dy: 0 }, 160], [{ dy: -6 }, 140], [{ dy: 0 }, 140], [null, 350]],
+    capfly: [[{ cap: false, eyes: "wide", h: -12, af1: 150, af2: 30, ab1: 140, props: ["sweat"] }, 220], [{ af1: 170, af2: -5, dy: -6 }, 220], [{ dy: 0 }, 160], [{ cap: true, af1: 148, af2: 118, h: 4, props: [] }, 200], [null, 200]],
+    dizzy: [[{ rot: -7, props: ["stars"], eyes: "closed", h: 10 }, 220], [{ rot: 6 }, 260], [{ rot: -4 }, 240], [{ rot: 2 }, 220], [{ rot: 0, props: [] }, 200]],
     leave: [[{ dx: 10, lb1: -22, lf1: 22, lb2: -10, af1: 25, ab1: -25 }, 260], [{ dx: 20, lb1: 18, lf1: -16, lf2: -10, af1: -20, ab1: 22 }, 260], [{ dx: 30, lb1: -22, lf1: 22, lb2: -10 }, 260], [{ dx: 30, h: -10, look: true }, 300], [{ dx: 0 }, 650]]
   };
-  var STATE = { surprised: "surprised", duck: "surprised", look: "curious", armsup: "surprised", wobble: "surprised", hide: "hiding", wave: "wave", cap: "curious", stepback: "surprised", freeze: "curious", confused: "curious", cross: "curious", hideLong: "hiding", sign: "wave", leave: "walking" };
+  var STATE = { spin: "curious", hop: "surprised", dance: "wave", trip: "surprised", cheer: "wave", capfly: "surprised", dizzy: "recovering", surprised: "surprised", duck: "surprised", look: "curious", armsup: "surprised", wobble: "surprised", hide: "hiding", wave: "wave", cap: "curious", stepback: "surprised", freeze: "curious", confused: "curious", cross: "curious", hideLong: "hiding", sign: "wave", leave: "walking" };
   var AUTO = {
     blink: [[{ eyes: "closed" }, 70], [null, 90]],
     look: [[{ h: -14, gx: 1.2 }, 380], [null, 500], [{ h: 10, gx: -1.4 }, 520], [null, 500]],
@@ -255,15 +285,16 @@ var TravelMascot = (function () {
       if (!ptr) return; var r = btn.getBoundingClientRect(), hx = r.left + r.width / 2, hy = r.top + r.height * 0.25, dx = ptr[0] - hx, dy = ptr[1] - hy, d = Math.hypot(dx, dy) || 1;
       target.gx = (dx / d) * 1.4 * cur.f; target.gy = (dy / d) * 1.2;
     }
-    function tween(to, ms) {
+    var back = function (k) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+    function tween(to, ms, ez) {
       return new Promise(function (res) {
         cancelAnimationFrame(raf); var from = {}, k; NUM.forEach(function (key) { from[key] = cur[key]; });
-        if (calm()) { NUM.forEach(function (key) { cur[key] = to[key]; }); cur.eyes = to.eyes; cur.props = to.props; cur.flash = to.flash; draw(); return later(res, Math.min(ms, 400)); }
+        if (calm()) { NUM.forEach(function (key) { cur[key] = to[key]; }); cur.eyes = to.eyes; cur.props = to.props; cur.flash = to.flash; cur.cap = to.cap; draw(); return later(res, Math.min(ms, 400)); }
         var t0 = performance.now(), swapped = false;
         var step = function (now) {
-          if (dead) return res(); var q = Math.min(1, (now - t0) / ms), e = ease(q);
+          if (dead) return res(); var q = Math.min(1, (now - t0) / ms), e = (ez || ease)(q);
           NUM.forEach(function (key) { cur[key] = from[key] + (to[key] - from[key]) * e; });
-          if (!swapped && q >= 0.45) { swapped = true; cur.eyes = to.eyes; cur.props = to.props; cur.flash = to.flash; }
+          if (!swapped && q >= 0.45) { swapped = true; cur.eyes = to.eyes; cur.props = to.props; cur.flash = to.flash; cur.cap = to.cap; }
           draw(); if (q < 1) raf = requestAnimationFrame(step); else res();
         };
         raf = requestAnimationFrame(step);
@@ -307,7 +338,31 @@ var TravelMascot = (function () {
       react(pick(opts));
     }
     function wake() { if (!sleeper) return; awakeT = Date.now() + 4000; state = "curious"; el.dataset.state = state; later(function () { if (!busy && awakeT <= Date.now()) { state = "sleeping"; el.dataset.state = state; tween(target(null), 700); } }, 4300); }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); onClick(); });
+    btn.addEventListener("click", function (e) { e.stopPropagation(); if (suppress) return; onClick(); });
+    // Arrastrarla: patalea, y al soltarla vuelve a su sitio con un rebote y se marea un poco
+    var drag = null, suppress = false; btn.style.touchAction = "none";
+    btn.addEventListener("pointerdown", function (e) { if (dead || calm()) return; drag = { x: e.clientX, y: e.clientY, on: false, id: e.pointerId }; });
+    btn.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on) { if (Math.hypot(dx, dy) < 7 || busy) return; drag.on = true; busy = true; cancelAnimationFrame(raf); state = "surprised"; el.dataset.state = state; try { btn.setPointerCapture(e.pointerId); } catch (er) { /* nada */ } el.classList.add("drag"); }
+      var L = Math.hypot(dx, dy), k = L > 80 ? 80 / L : 1, w = Math.sin(performance.now() / 55);
+      cur.dx = dx * k / sc; cur.dy = dy * k / sc; cur.ab1 = 150 + w * 25; cur.af1 = 160 - w * 25; cur.ab2 = 20; cur.af2 = -20; cur.lb1 = -22 - w * 16; cur.lf1 = 22 + w * 16; cur.eyes = "wide"; cur.rot = Math.max(-25, Math.min(25, dx / 4)); draw();
+    });
+    function endDrag() {
+      if (!drag) return; var was = drag.on; drag = null; if (!was) return; suppress = true; setTimeout(function () { suppress = false; }, 60); el.classList.remove("drag");
+      tween(target(null), 560, back).then(function () { busy = false; lastEnd = 0; react("dizzy"); });
+    }
+    btn.addEventListener("pointerup", endDrag); btn.addEventListener("pointercancel", endDrag);
+    // Reacciona a lo que pasa en la web (guardar un destino, reservar, buscar, bajar muy rápido…), sin repetirse
+    var lastEv = {};
+    function onEvent(name) {
+      if (dead || !visible || calm() || busy) return; var now = Date.now(); if (now - (lastEv[name] || 0) < 15000) return; lastEv[name] = now;
+      var k = { guardar: "cheer", reserva: "dance", buscar: "hop", viento: "capfly", fiesta: "dance" }[name]; if (!k) return;
+      if (base.contact !== "pies" && k === "dance") k = "cheer";
+      if (base.contact === "suelo" || base.contact === "manos") k = "look";
+      if (sleeper && state === "sleeping") { wake(); k = "surprised"; }
+      react(k);
+    }
     // Cercanía del cursor: solo con ratón; nunca persigue, solo mira, se aparta un poco o se despierta
     var near = false, pend = false;
     function onMove(e) {
@@ -339,7 +394,7 @@ var TravelMascot = (function () {
     return {
       el: el, btn: btn,
       rect: function () { return btn.getBoundingClientRect(); },
-      react: react,
+      react: react, event: onEvent,
       destroy: function () { dead = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; document.removeEventListener("pointermove", onMove); if (io) io.disconnect(); if (el.parentNode) el.parentNode.removeChild(el); }
     };
   }

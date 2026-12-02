@@ -1,5 +1,5 @@
 {
-  "_que_es": "Configuración de la mascota de Ruta16 (TravelMascot). Posturas: ángulos en grados (0 = hacia abajo, positivo = hacia delante). contacto: pies | asiento | manos | suelo. Ver 70 Prototipo/mascota/LEEME.md.",
+  "_que_es": "Configuración de la mascota de Ruta16 (TravelMascot). Posturas: ángulos en grados (0 = hacia abajo, positivo = hacia delante). contacto: pies | asiento | manos | suelo. Ver 70 Prototipo/mascota/LEEME.md. reaccionesExtra: reacciones divertidas que se suman según el contacto (dar una vuelta, saltar, bailar, tropezar, que se le vuele la gorra).",
   "activa": true,
   "escala": {
     "movil": 0.78,
@@ -796,6 +796,25 @@
       ]
     },
     {
+      "id": "viaje",
+      "vista": "inicio",
+      "ancla": "#viaje .viaje-grid .vcard:nth-child(3)",
+      "linea": "arriba",
+      "x": [
+        0.55,
+        0.85
+      ],
+      "peso": 2,
+      "posturas": [
+        "sentado",
+        "pensando",
+        "saludando",
+        "dormido",
+        "tumbado",
+        "papeles"
+      ]
+    },
+    {
       "id": "cifra",
       "vista": "inicio",
       "ancla": ".cifras .cfi:nth-child(4)",
@@ -949,6 +968,19 @@
     "vacio": [
       "prismaticos",
       "mapa"
+    ]
+  },
+  "reaccionesExtra": {
+    "pies": [
+      "spin",
+      "hop",
+      "dance",
+      "trip",
+      "capfly"
+    ],
+    "asiento": [
+      "hop",
+      "capfly"
     ]
   }
 }

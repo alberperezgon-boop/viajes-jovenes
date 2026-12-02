@@ -1301,6 +1301,49 @@ h3, .rc-name, .tp b, .cfi b { font-weight: 700; }
   .doodle-sep { height: 92px; padding: 0 16px; } .doodle-sep > svg.sep-line { left: 16px; right: 16px; width: calc(100% - 32px); } .sep-dood { left: 16px; }
   .n-rail { display: none; }
 }
+
+/* ===== v6 02/12/2026 · funciones de otras apps de viaje (votar, maleta, cuentas, durante el viaje) ===== */
+.trip-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 4px 0 14px; padding: 10px 12px; border-radius: 18px; background: var(--brand-soft); }
+.cdown { display: grid; line-height: 1; } .cdown b { font-family: var(--f-display); font-size: 1.9rem; letter-spacing: -0.04em; color: var(--brand); } .cdown span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.ttabs { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.ttabs button { border: 0; background: transparent; padding: 8px 12px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: var(--ink); }
+.ttabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.ttabs button:hover:not([aria-selected="true"]) { background: #fff; }
+.trip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; align-items: start; }
+.pk-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 8px; align-items: center; }
+.pk-row select { padding: 6px 8px; font-size: 0.85rem; }
+.ex-form { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.ex-list, .bal-list, .pay-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.ex-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 12px; background: var(--surface-2); }
+.bal-list li, .pay-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 12px; background: var(--surface-2); }
+.bal-list .pos { color: var(--ok); } .bal-list .neg { color: var(--no); }
+.ok-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.emer { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: #fff; }
+.emer .big112 { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
+.emer .big112 b { font-family: var(--f-display); font-size: 2.6rem; line-height: 1; color: var(--ver); letter-spacing: -0.04em; }
+.emer ul { margin: 6px 0; padding-left: 18px; line-height: 1.5; font-size: 0.9rem; }
+.vote-grid { display: grid; grid-template-columns: minmax(90px, 1.1fr) repeat(var(--n), minmax(0, 1fr)); gap: 6px; align-items: center; margin: 10px 0 14px; }
+.vg-h { font-family: var(--f-display); text-align: center; font-size: 0.95rem; }
+.vg-m { font-weight: 600; font-size: 0.9rem; }
+.vg-b { height: 40px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font: inherit; font-weight: 800; font-size: 1.1rem; color: #fff; transition: transform 0.25s var(--spring), background 0.2s, border-color 0.2s; }
+.vg-b:hover { border-color: var(--brand); transform: scale(1.04); }
+.vg-b[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); transform: scale(1.04); }
+.vote-wait { padding: 12px 14px; border-radius: 14px; background: var(--surface-2); margin: 0 0 12px; }
+.vote-win { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 18px; background: var(--brand-soft); margin: 0 0 12px; animation: v4rise 0.6s var(--spring) both; }
+.vote-win h3 { font-size: 1.6rem; margin: 2px 0 8px; letter-spacing: -0.03em; }
+.vw-ph { width: 92px; height: 92px; flex: none; border-radius: 18px 22px 16px 20px; background-size: cover; border: 2px solid var(--ink); }
+.viaje-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.vcard { padding: 22px; border-radius: 22px 27px 21px 25px / 25px 21px 27px 22px; background: var(--surface-2); display: grid; gap: 8px; align-content: start; transition: transform 0.35s var(--spring), background 0.3s; }
+.vcard.reveal.in:hover { transform: translateY(-4px) rotate(-0.4deg); background: var(--brand-soft); }
+.vcard .vi { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--brand); box-shadow: var(--sh); }
+.vcard .vi .ic { width: 22px; height: 22px; }
+.vcard h3 { font-size: 1.15rem; margin: 4px 0 0; } .vcard p { margin: 0; color: var(--muted); line-height: 1.5; }
+.vcard small { font-family: var(--f-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.04em; }
+.viaje-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+@media (max-width: 900px) { .viaje-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .viaje-grid { grid-template-columns: 1fr; } .ex-form { grid-template-columns: 1fr 1fr; } .ex-form .field:first-child { grid-column: 1 / -1; } .ok-btns { grid-template-columns: 1fr; } .pk-row { grid-template-columns: 1fr; } }
+.mascota.drag { z-index: 60; }
+.mascota.drag .mascota-b { cursor: grabbing; }
 </style>
 
 <div class="app">
@@ -1438,6 +1481,19 @@ h3, .rc-name, .tp b, .cfi b { font-weight: 700; }
     </div>
   </section>
 
+  <section class="info home-sec" id="viaje" aria-labelledby="viaje-t">
+    <div class="info-head reveal"><p class="kicker">Antes y durante el viaje</p><h2 id="viaje-t">Todo el viaje, en <span class="hd hd-under">el bolsillo</span>.</h2><p class="lead2">Ideas de las mejores apps de viaje en grupo, adaptadas a vuestra edad. Sin cuentas: se guarda en vuestro navegador.</p></div>
+    <div class="viaje-grid">
+      <article class="vcard reveal" style="--i:0"><span class="vi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Votad el destino</h3><p>Guardad hasta tres con ♥ y votad pasando el móvil. Si hay empate, desempata el que más os pega.</p></article>
+      <article class="vcard reveal" style="--i:1"><span class="vi"><svg class="ic" aria-hidden="true"><use href="#i-luggage"/></svg></span><h3>Quién lleva qué</h3><p>Una lista para cada uno y otra para el grupo: quién lleva el botiquín, el cargador o el candado.</p></article>
+      <article class="vcard reveal" style="--i:2"><span class="vi"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>Cuentas claras</h3><p>Apuntad lo que paga cada uno y os decimos cómo quedar en paz con los menos pagos. Sin mover dinero.</p></article>
+      <article class="vcard reveal" style="--i:3"><span class="vi"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span><h3>Llegamos bien</h3><p>Un toque y se abre WhatsApp con «Hemos llegado bien». Sin compartir la ubicación todo el rato.</p></article>
+      <article class="vcard reveal" style="--i:4"><span class="vi"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><h3>Tarjeta de emergencia</h3><p>El 112, la embajada de España en el destino y qué hacer si perdéis el documento, con su fuente.</p></article>
+      <article class="vcard reveal" style="--i:5"><span class="vi"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Cuenta atrás y calendario</h3><p>Los días que faltan y el viaje en el calendario del móvil, con avisos y un recordatorio del papeleo.</p></article>
+    </div>
+    <div class="viaje-cta reveal"><button type="button" class="btn pop" data-v6="demo-trip">Ver «Mi viaje» de ejemplo</button><a class="btn ghost" href="#explorar">Guardar destinos y votar</a><span class="small muted">«Mi viaje» aparece arriba cuando hacéis la reserva (simulada).</span></div>
+  </section>
+
   <section class="info home-sec fam" id="familias" aria-labelledby="fam-t">
     <div class="info-head reveal"><p class="kicker">Para familias</p><h2 id="fam-t">Aquí la letra pequeña va en grande.</h2><p class="lead2">Lo que el viaje pide, con sus fuentes, y lo que todavía no sabemos. Tres cosas separadas, para que nadie las confunda:</p></div>
     <div class="fam3">
@@ -1501,7 +1557,7 @@ h3, .rc-name, .tp b, .cfi b { font-weight: 700; }
         <a class="brand" href="#inicio" aria-label="Ruta16, volver a la portada"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" aria-hidden="true" focusable="false"><path fill="#5B3DF5" fill-rule="evenodd" d="M22 6h32a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6H22L6 42V22Zm-6 26a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z"/><g fill="none" stroke="#F6F5FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 24l5-4v24"/><path d="M53 20c-7 0-11 6-11 14m0 2a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/></g><g fill="none" stroke="#14122B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 0)"><path d="M4 50V26m0 9c0-6 5-9 12-9"/><path d="M28 26v12a10 10 0 0 0 20 0V26m0 0v24"/><path d="M62 14v26a10 10 0 0 0 10 10h3M56 27h17"/><path d="M107 38a12 12 0 1 1-24 0a12 12 0 1 1 24 0M107 26v24"/></g><g fill="none" stroke="#5B3DF5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 0)"><path d="M122 20l7-6v36"/><path d="M165 14c-11 0-18 9-18 22m0 2a12 12 0 1 0 24 0a12 12 0 1 0-24 0"/></g></svg></a>
         <p class="small muted">Vuestro primer gran viaje, con cada norma y su fuente. Un proyecto de emprendimiento en fase de prototipo.</p>
       </div>
-      <nav aria-label="Producto"><h4>Producto</h4><ul><li><a href="#explorar">Explorar destinos</a></li><li><a href="#ideas">Ideas</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#pase">El Pase</a></li></ul></nav>
+      <nav aria-label="Producto"><h4>Producto</h4><ul><li><a href="#explorar">Explorar destinos</a></li><li><a href="#ideas">Ideas</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#pase">El Pase</a></li><li><a href="#viaje">Durante el viaje</a></li></ul></nav>
       <nav aria-label="Ayuda"><h4>Ayuda</h4><ul><li><a href="#familias">Para familias</a></li><li><button type="button" data-open="papeles">Papeleo y posibles líos</button></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#fuentes">Cómo lo comprobamos</a></li></ul></nav>
       <nav aria-label="Legal"><h4>Legal</h4><ul><li><button type="button" data-legal="aviso">Aviso legal</button></li><li><button type="button" data-legal="privacidad">Privacidad</button></li><li><button type="button" data-legal="cookies">Cookies</button></li><li><button type="button" id="mascot-toggle" aria-pressed="false">Ocultar la mascota</button></li><li><button type="button" id="pause-all" aria-pressed="false">Pausar animaciones</button></li></ul></nav>
     </div>
@@ -2266,7 +2322,7 @@ Reglas de extracción:
           <button type="button" class="see" data-dest="${a.k}">Ver lo que os sale <span aria-hidden="true">→</span></button>
         </div></article>`; };
     const nCmp = state.compare.size;
-    const cmp = nCmp >= 2 ? `<div class="cmpbar"><span><span class="heart-i">♥</span> ${nCmp} guardados</span><button type="button" class="btn sm" data-open="compare">Comparar ${nCmp} destinos</button></div>`
+    const cmp = nCmp >= 2 ? `<div class="cmpbar"><span><span class="heart-i">♥</span> ${nCmp} guardados</span><button type="button" class="btn sm" data-open="compare">Comparar ${nCmp} destinos</button><button type="button" class="btn pop sm" data-v6="vote">Votad entre los ${nCmp}</button></div>`
       : `<p class="small muted cmp-hint">${nCmp ? "Llevas 1 guardado: pulsa el ♥ en otro y los comparáis cara a cara." : "Pulsa el ♥ en 2 o 3 destinos y los comparáis cara a cara."}</p>`;
     const list = !viable.length ? `<div class="box"><p class="bad">Con vuestra edad y vuestra pasta no sale ningún viaje confirmado.</p><p class="small muted">Probad a meter a alguien de 18 o a cambiar de salida.</p></div>`
       : shown.length ? `<div class="cards">${shown.map(card).join("")}</div>`
@@ -2903,7 +2959,7 @@ Reglas de extracción:
   const STORE = "goliveit-planner-v1";
   function save() {
     if (!state.touched || state.family || state.shared) return;
-    try { localStorage.setItem(STORE, JSON.stringify({ v: 1, group: state.group.map(m => ({ id: m.id, name: m.name, age: m.age, nat: m.nat, likes: [...m.likes], me: !!m.me })), origin: state.origin, city: state.city, days: state.days, date: state.date, budget: state.budget, cart: state.cart, checks: [...state.checks], pot: state.pot, booked: state.booked || null })); } catch (e) { /* sin almacenamiento */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ v: 1, group: state.group.map(m => ({ id: m.id, name: m.name, age: m.age, nat: m.nat, likes: [...m.likes], me: !!m.me })), origin: state.origin, city: state.city, days: state.days, date: state.date, budget: state.budget, cart: state.cart, checks: [...state.checks], pot: state.pot, booked: state.booked || null, votes: state.votes || {}, expenses: state.expenses || [], packAssign: state.packAssign || {} })); } catch (e) { /* sin almacenamiento */ }
   }
   function load() {
     try {
@@ -2912,7 +2968,7 @@ Reglas de extracción:
       state.group = [me, ...j.group.filter(m => m !== g0).map((m, i) => ({ id: i + 2, name: "Persona " + (i + 2), age: +m.age || 17, nat: "ES", likes: new Set(m.likes || []) }))];
       if (ORIGINS[j.origin]) state.origin = j.origin; state.city = j.city && Array.isArray(j.city.c) ? j.city : null; state.days = Math.max(2, Math.min(7, +j.days || 4)); if (/^\d{4}-\d{2}-\d{2}$/.test(j.date || "")) state.date = j.date;
       state.budget = Math.max(100, Math.min(700, +j.budget || 250)); if (j.cart && DEST[j.cart.k]) state.cart = { k: j.cart.k, fl: j.cart.fl || null, st: j.cart.st || null };
-      state.checks = new Set(Array.isArray(j.checks) ? j.checks : []); state.booked = j.booked && DEST[j.booked.k] ? j.booked : null; state.pot = j.pot && typeof j.pot === "object" ? j.pot : {}; state.nextId = state.group.length + 1; state.parsed = null; return true;
+      state.checks = new Set(Array.isArray(j.checks) ? j.checks : []); state.booked = j.booked && DEST[j.booked.k] ? j.booked : null; state.votes = j.votes && typeof j.votes === "object" ? j.votes : {}; state.expenses = Array.isArray(j.expenses) ? j.expenses.filter(e => e && typeof e.c === "string" && +e.v > 0).map(e => ({ c: e.c.slice(0, 40), v: +e.v, by: +e.by })) : []; state.packAssign = j.packAssign && typeof j.packAssign === "object" ? j.packAssign : {}; state.pot = j.pot && typeof j.pot === "object" ? j.pot : {}; state.nextId = state.group.length + 1; state.parsed = null; return true;
     } catch (e) { return false; }
   }
   function forget() { try { localStorage.removeItem(STORE); } catch (e) { /* nada */ } }
@@ -3047,7 +3103,7 @@ Reglas de extracción:
     else if (d.open === "papeles") openPapeles();
     else if (t.id === "mytrip") openMyTrip();
     else if (t.id === "share-copy") { const a = tripDest(); const msg = x => { const el = $("#share-msg"); if (el) el.textContent = x; }; try { navigator.clipboard.writeText(shareText(a)).then(() => msg("Copiado."), () => msg("No se pudo copiar.")); } catch (e) { msg("No se pudo copiar."); } }
-    else if (t.id === "trip-reset") { forget(); state.checks = new Set(); state.booked = null; state.cart = { k: null, fl: null, st: null }; $("#sheet").close(); update(); toast("Plan borrado de este navegador."); }
+    else if (t.id === "trip-reset") { forget(); state.checks = new Set(); state.booked = null; state.votes = {}; state.expenses = []; state.packAssign = {}; state.cart = { k: null, fl: null, st: null }; $("#sheet").close(); update(); toast("Plan borrado de este navegador."); }
     else if (d.open === "how") openHow();
     else if (d.open === "compare") openCompare();
     else if (d.close !== undefined) $("#sheet").close();
@@ -3665,7 +3721,7 @@ Reglas de extracción:
   update(true);
   $("#wz").addEventListener("submit", ev => { ev.preventDefault(); wzApply(); });
   /* v4: dos vistas (portada e explorador) con historial del navegador y transición suave */
-  const HOME_IDS = ["inicio", "ideas", "tipos", "como", "pase", "familias", "fuentes", "faq"];
+  const HOME_IDS = ["inicio", "ideas", "tipos", "como", "pase", "viaje", "familias", "fuentes", "faq"];
   const isApp = () => document.body.classList.contains("view-app");
   let homeHook = null;
   function setView(v, o = {}) {
@@ -3679,7 +3735,7 @@ Reglas de extracción:
       if (!o.keepScroll) window.scrollTo(0, 0);
       window.dispatchEvent(new Event("scroll"));
     };
-    if (document.startViewTransition && !reduced() && !o.instant) { try { document.startViewTransition(apply); return; } catch (e) { /* sin transición */ } }
+    if (document.startViewTransition && !reduced() && !o.instant) { try { const vt = document.startViewTransition(apply); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {})); return; } catch (e) { /* sin transición */ } }
     apply();
   }
   const goHash = h => { const cur = location.hash.slice(1); if (cur === h) return; if (!cur || cur === "explorar" || HOME_IDS.includes(cur)) { try { history.pushState(null, "", "#" + h); } catch (e) { /* sin historial */ } } };
@@ -3738,6 +3794,7 @@ Reglas de extracción:
         p.style.cssText = `left:${x}px;top:${y}px;background:${COLORS[i % COLORS.length]};--dx:${(Math.cos(ang) * d).toFixed(0)}px;--dy:${(Math.sin(ang) * d - 40).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg`;
         document.body.appendChild(p); setTimeout(() => p.remove(), 1100); }
     }
+    document.addEventListener("ruta16:confeti", e => { const r = e.detail && e.detail.getBoundingClientRect ? e.detail.getBoundingClientRect() : null; burst(r ? r.left + r.width / 2 : innerWidth / 2, r ? r.top + r.height / 3 : innerHeight / 2, 30); });
     const burstAt = el => { if (!el) return; const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); };
     document.addEventListener("pointerdown", e => {
       const b = e.target.closest && e.target.closest(".btn, .pts-go, .tp, .rn, .cat"); if (!b || reduced() || b.disabled) return;
@@ -3919,7 +3976,7 @@ Reglas de extracción:
       const ly = a.linea === "arriba" ? (a.dy || 0) : a.linea === "abajo" ? ar.height + (a.dy || 0) : ar.height - 17;
       const x = ar.left - hr.left - host.clientLeft + ar.width * xf, y = ar.top - hr.top - host.clientTop + ly;
       const pose = Object.assign({}, d.pose, flag ? { flagText: flag } : {}); pose.f = ar.left + ar.width * xf > innerWidth / 2 ? -1 : 1;
-      const m = TravelMascot.mount({ x, y, pose, poseId, cfg: MC, scale: scale(), ink: a.tinta || "dark", clip: !!d.recorte, floor: !!a.suelo, reactions: d.reacciones, autonomas: d.autonomas, near: d.cerca, quiet: !!state.family,
+      const m = TravelMascot.mount({ x, y, pose, poseId, cfg: MC, scale: scale(), ink: a.tinta || "dark", clip: !!d.recorte, floor: !!a.suelo, reactions: (d.reacciones || []).concat(((MC.reaccionesExtra || {})[d.pose.contact || "pies"]) || []), autonomas: d.autonomas, near: d.cerca, quiet: !!state.family,
         label: "Mascota de Ruta16, " + d.nombre.toLowerCase() + ". Es decoración: si la pulsáis, reacciona." });
       host.appendChild(m.el);
       if (!fits(m.rect(), anchor, host)) { m.destroy(); return null; }
@@ -3931,7 +3988,7 @@ Reglas de extracción:
       const last = ss.get();
       for (let i = 0; i < 30; i++) {
         const a = wpick(list), poses = view === "ficha" ? (MC.contextos.ficha[state.tab] || a.posturas) : a.posturas;
-        let poseId = pick(poses), flag = null;
+        let poseId = pick(poses), flag = null; const hr = new Date().getHours(); if ((hr >= 23 || hr < 7) && Math.random() < 0.5) { const sl = poses.filter(p => p === "dormido" || p === "tumbado"); if (sl.length) poseId = pick(sl); }
         if (Math.random() < MC.huevos.probabilidad) {
           const kinds = new Set(a.posturas.map(p => contactOf(def(p) || { pose: {} })));
           const eggs = Object.keys(MC.huevosPascua).filter(k => { const e = MC.huevosPascua[k]; if (e.soloFicha && view !== "ficha") return false; const c = contactOf(e); return c === "colgante" ? kinds.has("manos") : kinds.has(c); });
@@ -3958,7 +4015,154 @@ Reglas de extracción:
     new MutationObserver(() => later(700)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(() => later(300)).observe(q("#results"), { childList: true });
     let rw = innerWidth; window.addEventListener("resize", () => { if (Math.abs(innerWidth - rw) < 40) return; rw = innerWidth; hide(); later(450, true); });
+    const ev = name => { if (inst && inst.event) inst.event(name); };
+    document.addEventListener("ruta16:mascota", e => ev(e.detail));
+    document.addEventListener("change", e => { const c = e.target; if (c && c.dataset && c.dataset.cmp && c.checked) ev("guardar"); });
+    document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("#co-approve, #sgo, #parse, .pts-go, [data-tipo]"); if (t) ev(t.id === "co-approve" ? "reserva" : "buscar"); });
+    let ly = scrollY, lt = performance.now(); window.addEventListener("scroll", () => { const now = performance.now(), v = Math.abs(scrollY - ly) / Math.max(16, now - lt) * 1000; ly = scrollY; lt = now; if (v > 4000) ev("viento"); }, { passive: true });
+    let typed = ""; document.addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return; if (!e.key || e.key.length !== 1) return; typed = (typed + e.key.toLowerCase()).slice(-6); if (typed === "ruta16") { typed = ""; ev("fiesta"); } });
     if (tog) tog.addEventListener("click", () => { try { localStorage.setItem(OFF, hiddenByUser() ? "0" : "1"); } catch (e) { /* sin almacenamiento */ } syncTog(); if (hiddenByUser()) hide(); else show(true); });
+  })();
+  (function v6() {
+    /* Funciones tomadas de otras apps de viaje y adaptadas a 16-17 años (D-45): votación del grupo, maleta compartida,
+       cuentas del viaje, cuenta atrás y calendario, «llegamos bien» y tarjeta de emergencia. Todo se queda en este navegador. */
+    const q = (s, c = document) => c.querySelector(s), qa = (s, c = document) => [...c.querySelectorAll(s)];
+    const wa = t => "https://wa.me/?text=" + encodeURIComponent(t);
+    const EUR2 = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+    const fiesta = el => { document.dispatchEvent(new CustomEvent("ruta16:confeti", { detail: el || null })); document.dispatchEvent(new CustomEvent("ruta16:mascota", { detail: "guardar" })); };
+    const persist = () => { state.touched = true; save(); };
+    state.votes = state.votes || {}; state.expenses = state.expenses || []; state.packAssign = state.packAssign || {}; state.tripTab = "resumen"; state.voteReveal = false;
+    const daysTo = iso => Math.round((new Date(iso + "T12:00:00") - new Date(new Date().toDateString() + " 12:00")) / 864e5);
+    const close = '<button type="button" class="icon-btn" data-close aria-label="Cerrar">×</button>';
+    const sheet = html => { q("#sheet-in").innerHTML = html; const d = q("#sheet"); if (!d.open) d.showModal(); };
+
+    /* ---------- Votad el destino (decidir en grupo, como las encuestas de Wanderlog o Troupe) ---------- */
+    function openVote() {
+      const list = [...state.compare].filter(k => DEST[k]); if (list.length < 2) return;
+      const g = state.group, cnt = {}; list.forEach(k => { cnt[k] = 0; });
+      g.forEach(m => { const v = state.votes[m.id]; if (cnt[v] != null) cnt[v]++; });
+      const voted = g.filter(m => cnt[state.votes[m.id]] != null).length, all = voted === g.length, show = all || state.voteReveal;
+      const max = Math.max(...Object.values(cnt)), win = list.filter(k => cnt[k] === max && max > 0);
+      const best = win.length > 1 ? win.map(k => analyse(k)).sort((x, y) => (y.score || 0) - (x.score || 0))[0] : null;
+      const res = !show ? `<p class="vote-wait">${voted} de ${g.length} han votado. El resultado sale cuando votéis todos <button type="button" class="linkbtn" data-v6="vote-reveal">o verlo ya</button>.</p>`
+        : max === 0 ? `<p class="vote-wait">Aún no ha votado nadie.</p>`
+        : `<div class="vote-win${win.length === 1 ? " one" : ""}">${win.length === 1 ? `<span class="vw-ph ph-${win[0]}" style="background-position:${PHOTO[win[0]] ? PHOTO[win[0]].pos : "center"}"></span><div><p class="eyebrow">Gana, con ${pl(max, "voto", "votos")}</p><h3>${esc(DEST[win[0]].city)}</h3><button type="button" class="btn pop sm" data-v6="vote-open" data-k="${win[0]}">Abrir ${esc(DEST[win[0]].city)}</button></div>`
+          : `<div><p class="eyebrow">Empate a ${pl(max, "voto", "votos")}</p><h3>${win.map(k => esc(DEST[k].city)).join(" y ")}</h3><p class="small">Para desempatar: el que más os pega es <b>${esc(best.d.city)}</b> (${best.score}/100). <button type="button" class="linkbtn" data-v6="vote-open" data-k="${best.k}">Abrir ${esc(best.d.city)}</button></p></div>`}</div>`;
+      const txt = "🗳️ Votación de destino (Ruta16 · demo)\n" + list.map(k => `${DEST[k].city}: ${pl(cnt[k], "voto", "votos")}`).join("\n");
+      sheet(`<div class="sheet-head"><div><p class="eyebrow">Decidir en grupo</p><h2 id="sheet-title">Votad el destino</h2><p class="small muted">Pasad el móvil: cada uno elige uno de los ${list.length} que habéis guardado. Se guarda solo en este navegador.</p></div>${close}</div>
+        <div class="vote-grid" style="--n:${list.length}"><span></span>${list.map(k => `<b class="vg-h">${esc(DEST[k].city)}</b>`).join("")}
+        ${g.map(m => `<span class="vg-m">${esc(m.name)}</span>${list.map(k => `<button type="button" class="vg-b" data-v6="vote" data-m="${m.id}" data-k="${k}" aria-pressed="${state.votes[m.id] === k}" aria-label="${esc(m.name)} vota ${esc(DEST[k].city)}"><span aria-hidden="true">${state.votes[m.id] === k ? "✓" : ""}</span></button>`).join("")}`).join("")}</div>
+        ${res}
+        <div class="row">${show && max > 0 ? `<a class="btn sm" href="${wa(txt)}" target="_blank" rel="noopener">Mandar el resultado al grupo ↗</a>` : ""}<button type="button" class="btn ghost sm" data-v6="vote-reset">Empezar de nuevo</button></div>`);
+    }
+
+    /* ---------- Mi viaje con pestañas: resumen, maleta, cuentas y durante el viaje ---------- */
+    const TT = [["resumen", "Resumen"], ["maleta", "Maleta"], ["cuentas", "Cuentas"], ["viaje", "Durante el viaje"]];
+    const tripBar = () => { const n = daysTo(state.date);
+      const cd = n > 0 ? `<div class="cdown"><b>${n}</b><span>${n === 1 ? "día" : "días"} para irte</span></div>` : n === 0 ? `<div class="cdown"><b>¡Hoy!</b><span>buen viaje</span></div>` : `<div class="cdown"><b>✓</b><span>viaje hecho</span></div>`;
+      return `<div class="trip-bar">${cd}<div class="ttabs" role="tablist" aria-label="Partes de Mi viaje">${TT.map(([k, l]) => `<button type="button" role="tab" data-v6="ttab" data-t="${k}" aria-selected="${state.tripTab === k}">${l}</button>`).join("")}</div><button type="button" class="btn ghost sm" data-v6="ics">📅 Añadir al calendario</button></div>`; };
+    const _openMyTrip = openMyTrip;
+    openMyTrip = function () {
+      const a = tripDest(); if (!a || state.tripTab === "resumen") { _openMyTrip(); if (a) { const h = q("#sheet-in .sheet-head"); if (h && !q("#sheet-in .trip-bar")) h.insertAdjacentHTML("afterend", tripBar()); } return; }
+      const body = state.tripTab === "maleta" ? maleta(a) : state.tripTab === "cuentas" ? cuentas(a) : duranteViaje(a);
+      sheet(`<div class="sheet-head"><div><p class="eyebrow">Mi viaje · se guarda en este navegador</p><h2 id="sheet-title">${esc(a.d.city)}, ${dmy(state.date)}</h2></div>${close}</div>${tripBar()}${body}`);
+    };
+    // Maleta: lo de cada uno y quién lleva qué para el grupo (como las listas compartidas de PackPoint o Lambus)
+    function packing(a) {
+      const tags = a.d.tags || [], days = state.days;
+      const mine = [["pk-ropa", `Ropa para ${days} días (o lavar a mitad)`], ["pk-calzado", "Calzado cómodo para andar mucho"], ["pk-agua", "Botella de agua reutilizable"], ["pk-bolsa", "Bolsa para la ropa sucia"]];
+      if (tags.includes("playa")) mine.push(["pk-banador", "Bañador, chanclas y toalla"], ["pk-sol", "Gorra y gafas de sol"]);
+      if (tags.includes("museos") || tags.includes("historia")) mine.push(["pk-carne", "Carné Joven o de estudiante, por si hay descuento"]);
+      const shared = [["gp-botiquin", "Botiquín pequeño (lo que os diga vuestra familia)"], ["gp-cargador", "Cargador múltiple o regleta pequeña"], ["gp-candado", "Candado para la taquilla del albergue"], ["gp-papel", "Copia en papel de las reservas y los teléfonos de casa"]];
+      if (tags.includes("playa")) shared.push(["gp-crema", "Crema solar para todos"]);
+      if (days >= 5) shared.push(["gp-detergente", "Detergente de viaje"]);
+      return { mine, shared };
+    }
+    const ck = (id, t, extra) => `<label class="co-check"><input type="checkbox" data-ck="${esc(id)}"${state.checks.has(id) ? " checked" : ""}> <span>${esc(t)}${extra || ""}</span></label>`;
+    function maleta(a) {
+      const p = packing(a), g = state.group, docs = checklist(a).filter(i => i.grp === "maleta");
+      const who = (id, i) => { const v = state.packAssign[id]; return g.some(m => m.id === v) ? v : g[i % g.length].id; };
+      const txt = "🎒 Quién lleva qué (Ruta16 · demo)\n" + p.shared.map(([id, t], i) => `• ${t}: ${g.find(m => m.id === who(id, i)).name}`).join("\n");
+      return `<div class="trip-grid"><div class="box"><h3>Lo que no se puede olvidar</h3>${docs.map(i => ck(i.id, i.t)).join("")}<h4 class="ck-h">Lo tuyo</h4>${p.mine.map(([id, t]) => ck(id, t)).join("")}<p class="small muted">Lista orientativa según el destino y los días. Consejo de Ruta16, no una norma.</p></div>
+        <div class="box"><h3>Para el grupo: quién lleva qué</h3><p class="small muted">Así no vais con cuatro secadores y ningún cargador.</p>
+        ${p.shared.map(([id, t], i) => `<div class="pk-row"><label class="co-check"><input type="checkbox" data-ck="${id}"${state.checks.has(id) ? " checked" : ""}> <span>${esc(t)}</span></label><select class="input" data-v6pk="${id}" aria-label="Quién lleva: ${esc(t)}">${g.map(m => `<option value="${m.id}"${who(id, i) === m.id ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</select></div>`).join("")}
+        <div class="row"><a class="btn sm" href="${wa(txt)}" target="_blank" rel="noopener">Mandarlo al grupo ↗</a></div></div></div>`;
+    }
+    // Cuentas del viaje: quién pagó qué y cómo saldarlo con los menos pagos posibles (como Tricount o Splitwise)
+    function cuentas() {
+      const g = state.group, ex = state.expenses, tot = ex.reduce((s, e) => s + e.v, 0), share = g.length ? tot / g.length : 0;
+      const bal = g.map(m => ({ m, v: ex.filter(e => e.by === m.id).reduce((s, e) => s + e.v, 0) - share }));
+      const deb = bal.filter(b => b.v < -0.005).map(b => ({ m: b.m, v: -b.v })).sort((x, y) => y.v - x.v), cre = bal.filter(b => b.v > 0.005).map(b => ({ m: b.m, v: b.v })).sort((x, y) => y.v - x.v), pays = [];
+      let i = 0, j = 0; while (i < deb.length && j < cre.length) { const x = Math.min(deb[i].v, cre[j].v); pays.push([deb[i].m, cre[j].m, x]); deb[i].v -= x; cre[j].v -= x; if (deb[i].v < 0.005) i++; if (cre[j].v < 0.005) j++; }
+      const txt = "💸 Cuentas del viaje (Ruta16 · demo)\n" + (pays.length ? pays.map(([d, c, v]) => `${d.name} → ${c.name}: ${EUR2.format(v)}`).join("\n") : "Estamos en paz.");
+      return `<div class="trip-grid"><div class="box"><h3>Apuntad un gasto</h3>
+        <div class="ex-form"><div class="field"><label for="ex-c">Qué</label><input class="input" id="ex-c" maxlength="40" placeholder="Cena, metro, entradas…"></div><div class="field"><label for="ex-v">Cuánto (€)</label><input class="input" id="ex-v" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="ex-by">Pagó</label><select class="input" id="ex-by">${g.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("")}</select></div><button type="button" class="btn pop sm" data-v6="ex-add">Añadir</button></div>
+        <p class="small muted" id="ex-msg" aria-live="polite">Se reparte a partes iguales entre los ${g.length}.</p>
+        ${ex.length ? `<ul class="ex-list">${ex.map((e, k) => `<li><span>${esc(e.c)}</span><span class="small muted">${esc((g.find(m => m.id === e.by) || { name: "?" }).name)}</span><b>${EUR2.format(e.v)}</b><button type="button" class="icon-btn" data-v6="ex-del" data-i="${k}" aria-label="Quitar ${esc(e.c)}">×</button></li>`).join("")}</ul>` : `<p class="small muted">Aún no hay gastos apuntados.</p>`}</div>
+        <div class="box"><div class="row between"><h3>Cómo quedáis</h3><strong>${EUR2.format(tot)}</strong></div><p class="small muted">${EUR2.format(share)} por persona.</p>
+        <ul class="bal-list">${bal.map(b => `<li><span>${esc(b.m.name)}</span><b class="${b.v > 0.005 ? "pos" : b.v < -0.005 ? "neg" : ""}">${b.v > 0.005 ? "le deben " + EUR2.format(b.v) : b.v < -0.005 ? "debe " + EUR2.format(-b.v) : "en paz"}</b></li>`).join("")}</ul>
+        <h4 class="ck-h">Para saldar, con los menos pagos posibles</h4>${pays.length ? `<ul class="pay-list">${pays.map(([d, c, v]) => `<li>${esc(d.name)} <span aria-hidden="true">→</span><span class="sr-only">paga a</span> ${esc(c.name)}: <b>${EUR2.format(v)}</b></li>`).join("")}</ul>` : `<p class="small">Estáis en paz. 🎉</p>`}
+        <div class="row"><a class="btn sm" href="${wa(txt)}" target="_blank" rel="noopener">Mandarlo al grupo ↗</a></div>
+        <p class="small muted">Ruta16 no mueve dinero: solo hace las cuentas. Cómo os pagáis lo decidís con vuestras familias.</p></div></div>`;
+    }
+    // Durante el viaje: «llegamos bien» sin ubicación en directo, tarjeta de emergencia y calendario
+    function duranteViaje(a) {
+      const hm = () => new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+      const msgs = [["Hemos llegado bien a " + a.d.city + ".", "Llegamos bien"], ["Ya estamos en el alojamiento. Todo bien.", "Ya en el alojamiento"], ["Salimos ahora. Os escribimos al llegar.", "Salimos ahora"], ["Todo bien, seguimos con el plan.", "Todo bien"]];
+      return `<div class="trip-grid"><div class="box"><h3>Avisad a casa en un toque</h3><p class="small muted">En vez de compartir vuestra ubicación todo el rato, un mensaje rápido cuando toca. Se abre WhatsApp con el texto; lo mandáis vosotros.</p>
+        <div class="ok-btns">${msgs.map(([t, l]) => `<a class="btn ${l === "Llegamos bien" ? "pop" : ""} sm" href="${wa("✅ " + t + " (" + hm() + ", Ruta16)")}" target="_blank" rel="noopener" data-v6="okmsg">${l}</a>`).join("")}</div>
+        <p class="small muted">Si queréis algo más, como compartir la ubicación, lo decidís con vuestra familia. Ruta16 no la pide ni la guarda.</p></div>
+        ${emergencia(a)}
+        <div class="box"><h3>En vuestro calendario</h3><p class="small">Un archivo para el calendario del móvil con el viaje (y avisos una semana y un día antes) y un recordatorio para revisar el papeleo un mes antes.</p><button type="button" class="btn sm" data-v6="ics">📅 Descargar para el calendario</button></div></div>`;
+    }
+    // Tarjeta de emergencia: solo datos con fuente oficial (consultadas el 02/12/2026; ver research_notes/Funciones de apps para el grupo)
+    const LAB = { v: '<span class="lab l-v">VERIFICADO</span>', oi: '<span class="lab l-oi">OFICIAL-INDIRECTO</span>', p: '<span class="lab l-p">PENDIENTE</span>' };
+    const src = (u, t) => ` <a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+    function emergencia(a) {
+      const uk = a.d.country === "UK";
+      return `<div class="box emer"><h3>Tarjeta de emergencia</h3>
+        <div class="big112"><b>112</b><span>Emergencias en toda la UE, gratis desde fijo y móvil.${uk ? " En Reino Unido sirven el 999 y el 112." : ""}</span></div>
+        <ul>
+          <li>${LAB.v} El 112 funciona en todos los países de la UE; en muchos atienden también en inglés o francés.${src("https://digital-strategy.ec.europa.eu/en/policies/112", "Comisión Europea")}${uk ? `<br>${LAB.oi} Reino Unido: 999 y 112.${src("https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers", "GOV.UK")}` : ""}</li>
+          <li>${LAB.v} <b>Embajada y consulados de España</b> en ${esc(a.d.cname || "el destino")}: búscalos en el directorio oficial. Su teléfono de emergencia es solo para emergencias; si perdéis el documento, llamad al teléfono normal del consulado.${src("https://www.exteriores.gob.es/es/embajadasconsulados/paginas/index.aspx", "Directorio")} ${src("https://exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Telefonos-de-Asistencia-consular.aspx", "Teléfonos consulares")}</li>
+          <li>${LAB.v} <b>Si perdéis el DNI o el pasaporte</b>: el consulado puede dar un salvoconducto o un pasaporte provisional. Para un menor hace falta el consentimiento de quien tenga la patria potestad.${src("https://www.boe.es/eli/es/rd/2024/11/19/1154/con", "Real Decreto 1154/2024")}</li>
+          <li>${LAB.v} <b>Tarjeta Sanitaria Europea</b>: atención sanitaria pública necesaria en el EEE y Suiza (la Comisión incluye también Reino Unido). No es un seguro de viaje: no cubre repatriación ni robos.${src("https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_es", "Comisión Europea")}</li>
+          <li>${LAB.v} <b>Registro de Viajeros</b> de Exteriores: gratis y voluntario, para que os puedan localizar en una emergencia grave. ${LAB.p} La página no aclara si un menor puede inscribirse solo: hacedlo con vuestra familia.${src("https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Registro-de-viajeros.aspx", "Exteriores")}</li>
+        </ul>
+        <p class="small muted">Haced captura de esta tarjeta y apuntad en papel el teléfono de casa. No es asesoría legal.</p></div>`;
+    }
+
+    // Calendario (.ics), como el que exportan TripIt o Google
+    function ics(a) {
+      const D = iso => iso.replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+      const e = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+      const ev = (uid, s, en, sum, desc, alarms) => ["BEGIN:VEVENT", "UID:" + uid + "@ruta16.demo", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + D(s), "DTEND;VALUE=DATE:" + D(en), "SUMMARY:" + e(sum), "DESCRIPTION:" + e(desc),
+        ...alarms.map(t => ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + e(sum), "TRIGGER:" + t, "END:VALARM"].join("\r\n")), "END:VEVENT"].join("\r\n");
+      const rev = addDays(state.date, -30), out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ruta16//Demo//ES", "CALSCALE:GREGORIAN",
+        ev("viaje-" + a.k + "-" + D(state.date), state.date, addDays(state.date, state.days), "Viaje a " + a.d.city + " (Ruta16)", pl(state.group.length, "viajero", "viajeros") + " desde " + originName() + ". Plan de la demo de Ruta16: confirmad horarios y reservas en la web de cada empresa.", ["-P7D", "-P1D"])];
+      if (daysTo(rev) > 0) out.push(ev("papeles-" + a.k + "-" + D(state.date), rev, addDays(rev, 1), "Revisar el papeleo del viaje a " + a.d.city, "Recordatorio de Ruta16: mirad en «Papeleo y posibles líos» qué falta y cuándo se pide cada cosa.", ["PT9H"]));
+      out.push("END:VCALENDAR");
+      const url = URL.createObjectURL(new Blob([out.join("\r\n")], { type: "text/calendar;charset=utf-8" })), l = document.createElement("a");
+      l.href = url; l.download = "ruta16-viaje-" + a.k + ".ics"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+    /* ---------- Eventos ---------- */
+    document.addEventListener("click", ev => {
+      const b = ev.target.closest && ev.target.closest("[data-v6]"); if (!b) return; const k = b.dataset.v6;
+      if (k === "vote") { const m = +b.dataset.m; state.votes[m] = state.votes[m] === b.dataset.k ? null : b.dataset.k; persist(); const before = state.voteReveal; openVote(); const g = state.group; if (g.every(x => state.votes[x.id] && state.compare.has(state.votes[x.id])) && !before) fiesta(q(".vote-win")); }
+      else if (k === "vote-reveal") { state.voteReveal = true; openVote(); fiesta(q(".vote-win")); }
+      else if (k === "vote-reset") { state.votes = {}; state.voteReveal = false; persist(); openVote(); }
+      else if (k === "vote-open") { q("#sheet").close(); openDest(b.dataset.k); }
+      else if (k === "ttab") { state.tripTab = b.dataset.t; openMyTrip(); const t = q(`[data-v6="ttab"][data-t="${state.tripTab}"]`); if (t) t.focus(); }
+      else if (k === "ics") { const a = tripDest(); if (a) ics(a); }
+      else if (k === "ex-add") { const c = q("#ex-c").value.trim(), v = Math.round(parseFloat(String(q("#ex-v").value).replace(",", ".")) * 100) / 100, by = +q("#ex-by").value;
+        if (!c || !(v > 0) || v > 5000) { q("#ex-msg").textContent = "Poned qué es y un importe mayor que 0."; return; } state.expenses.push({ c, v, by }); persist(); openMyTrip(); const f = q("#ex-c"); if (f) f.focus(); }
+      else if (k === "ex-del") { state.expenses.splice(+b.dataset.i, 1); persist(); openMyTrip(); }
+      else if (k === "demo-trip") { state.tripTab = "resumen"; openMyTrip(); }
+      else if (k === "okmsg") document.dispatchEvent(new CustomEvent("ruta16:mascota", { detail: "guardar" }));
+    });
+    document.addEventListener("change", ev => { const s = ev.target; if (s && s.dataset && s.dataset.v6pk) { state.packAssign[s.dataset.v6pk] = +s.value; persist(); openMyTrip(); } });
+    q("#sheet").addEventListener("close", () => { state.tripTab = "resumen"; state.voteReveal = false; });
   })();
   if (hadSaved) { $("#cover-resume").hidden = false; $("#cover-resume").addEventListener("click", () => { closeCover(); }); $("#cover-go").textContent = "Cambiar grupo y planes"; }
   setTimeout(() => { try { $("#cover-go").focus({ preventScroll: true }); } catch (e) { /* nada */ } }, 50);

@@ -420,3 +420,34 @@ Cada decisión dice quién la tomó, con qué evidencia y qué la haría cambiar
 - **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado); escritorio, tableta y móvil sin desbordes; reserva simulada → «Mi viaje» aparece y sigue tras recargar.
 - **Sin comprobar:** reacciones al pasar el ratón y animaciones propias vistas a ojo (no se pueden capturar sin ventana).
 - Rama `rediseno-v5`, sin fusionar ni publicar: falta que Alberto la vea.
+
+## D-45. Mascota más divertida y funciones de otras apps de viaje (02/12/2026)
+
+- **Alberto:** hacer la mascota más divertida, añadir funciones interesantes de otras apps de viaje investigándolas con las skills disponibles y publicar.
+- **Investigación** con la skill de investigación a fondo: tres líneas en paralelo (votar en grupo y listas de equipaje; calendario y avisos de llegada; emergencias y datos del destino) y un informe. Está en `reports/Funciones de apps para el grupo.md`, con sus notas en `research_notes/`.
+  - Complementa [[Buscadores y empresas de viaje - ingeniería inversa]], que ya cubría buscadores, Splitwise, Tricount, Polarsteps y Wanderlog.
+  - Lo más útil:
+    - Ninguna app revisada tiene una lista de equipaje del grupo con «quién lleva qué», ni incluye los papeles de un menor.
+    - Las votaciones de Airbnb, Wanderlog o Lambus exigen 18 años.
+    - TripIt y Google exportan el viaje al calendario (.ics).
+    - Apple tiene «Check In» como aviso ligero de llegada.
+    - El 112, los teléfonos consulares y la Tarjeta Sanitaria Europea tienen fuente oficial.
+- **Funciones nuevas (todo en el navegador, sin cuentas):**
+  - **Votad el destino:** con 2 o 3 destinos guardados se vota pasando el móvil. Si hay empate, gana el que más os pega. El resultado se manda por WhatsApp.
+  - **«Mi viaje» con pestañas** (Resumen, Maleta, Cuentas y Durante el viaje) y **cuenta atrás**.
+  - **Maleta:** papeles imprescindibles, lista personal según destino y días, y lista del grupo con quién lleva qué (consejo de Ruta16, no norma).
+  - **Cuentas del viaje:** quién pagó qué y cómo saldar con los menos pagos posibles. Ruta16 no mueve dinero.
+  - **Llegamos bien:** cuatro mensajes de un toque que abren WhatsApp. Sin ubicación en directo; Ruta16 no la pide ni la guarda.
+  - **Tarjeta de emergencia** con etiquetas y fuentes: 112 (Comisión Europea; 999 y 112 en Reino Unido según GOV.UK), directorio de embajadas y teléfonos consulares de Exteriores, pérdida de documentos (RD 1154/2024), Tarjeta Sanitaria Europea y Registro de Viajeros. Si un menor puede inscribirse en el Registro queda PENDIENTE.
+  - **Añadir al calendario:** archivo .ics con el viaje, avisos una semana y un día antes, y un recordatorio para revisar el papeleo un mes antes.
+  - Sección nueva en la portada, «Todo el viaje, en el bolsillo», con «Ver Mi viaje de ejemplo».
+- **Mascota más divertida:**
+  - Da vueltas, salta, baila, tropieza y se levanta, y se le vuela la gorra.
+  - Se puede arrastrar: patalea y vuelve rebotando, mareada.
+  - Celebra cuando guardáis un destino o avisáis de que habéis llegado, baila con la reserva y salta al buscar.
+  - Secreto: escribir «ruta16» la pone a bailar.
+  - De noche es más fácil encontrarla dormida.
+  - Sigue sin tapar contenido, respeta la pausa y «reducir movimiento», y no registra nada.
+- **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado). Recorrido con guardar, votar, maleta, cuentas, durante el viaje, arrastrar la mascota y el secreto. Escritorio, tableta y móvil sin desbordes.
+- **Sin comprobar a ojo:** la descarga del .ics en el artefacto (puede que el visor la bloquee; en la web de Netlify sí funciona) y las animaciones al pasar el ratón.
+- Fusionado con `main` (incluye D-44) y publicado.
