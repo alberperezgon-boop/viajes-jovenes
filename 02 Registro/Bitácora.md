@@ -201,3 +201,4 @@ Una entrada por sesión de trabajo: qué se hizo, qué se aprendió y qué queda
 
 - **02/12 — D-46:** fotos en alta calidad (39, una por destino, WebP de 1200-1680 px desde Wikimedia Commons con créditos). Cambiadas Lisboa, Londres, Jerez y Cracovia; añadidas las de los diez destinos que no tenían. Destinos revisados: fotos, nombres, países y coordenadas correctos. Rama `fotos-hd`.
 - **02/12:** `fotos-hd` fusionada con `main` y publicada en Netlify y en el artefacto.
+- **02/12 — D-47:** pitch para inversores en HTML con animaciones (14 diapositivas, identidad de la web y mascota) en `80 Negocio/Pitch/Ruta16-Pitch.html` y como artefacto privado.

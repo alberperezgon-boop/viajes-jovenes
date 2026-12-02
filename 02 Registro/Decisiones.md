@@ -471,3 +471,39 @@ Cada decisión dice quién la tomó, con qué evidencia y qué la haría cambiar
 - La página pasa de 5,9 MB a 10,3 MB: por debajo del límite del artefacto (16 MB), pero tarda algo más en cargar.
 - **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado); escritorio y móvil sin desbordes.
 - Rama `fotos-hd`.
+
+## D-47. Pitch para inversores en HTML con animaciones (02/12/2026)
+
+- **Alberto:** una presentación para inversores acorde a la web y al proyecto, en HTML para poder animarla.
+- **Archivos:**
+  - para presentar: `80 Negocio/Pitch/Ruta16-Pitch.html` (un solo archivo, se abre en cualquier navegador);
+  - artefacto privado: https://claude.ai/artifact/HhN8hwBEGnH1Pk6UjToYfF;
+  - fuente y montaje: `80 Negocio/Pitch/fuente/pitch-ruta16.src.html` y `build-pitch-ruta16.mjs`.
+  - Netlify sigue llevando solo la demo.
+- **Contenido** (14 diapositivas):
+  1. Portada con los 12.000 €.
+  2. Problema.
+  3. Solución.
+  4. **Producto nuevo**: la web ya funciona, con capturas reales de la portada, la ficha y la votación; 39 destinos en 14 países, 3.146 ciudades de salida y 41 normas con fuente.
+  5. Ventaja.
+  6. Mercado.
+  7. Competencia.
+  8. Validación.
+  9. Modelo.
+  10. Complementos.
+  11. Captación.
+  12. Previsión financiera.
+  13. Inversión con hitos.
+  14. Cierre.
+- **Cifras:** las del pitch de D-37 a D-39 y del modelo financiero, sin cambios: escenario objetivo, punto muerto en diciembre de 2027, recuperación en junio de 2028 e ingresos de 467.419 € en 2031. Los ingresos de 2030 (322.980 €) y la curva de caja salen de `GoLiveIt - financiación y recuperación-curva.json`.
+- **Diseño:** la identidad de la web: Bricolage Grotesque, Figtree, Caveat e IBM Plex Mono; tinta, violeta, amarillo y coral; trazos de rotulador; y la mascota en una postura distinta en cada diapositiva, dibujada con `mascota.js`.
+- **Animaciones:**
+  - entrada escalonada de cada bloque y cifras que cuentan;
+  - polaroids que caen y subrayados y círculos que se dibujan;
+  - anillos del mercado y puntos del mapa de competencia;
+  - barras de ingresos y línea de caja;
+  - reparto de los fondos, hitos y confeti en el cierre;
+  - transición entre diapositivas.
+  - Respeta «reducir movimiento».
+- **Manejo:** flechas, espacio o clic para avanzar; deslizar en el móvil; N para las notas del orador (el guion de cada diapositiva); F para pantalla completa; #d1…#d14 para enlazar una diapositiva.
+- **Pendiente del equipo:** el correo de contacto en la última diapositiva (ahora pone [correo del proyecto]).
