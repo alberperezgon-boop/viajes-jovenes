@@ -44,6 +44,14 @@ page = swap(page, "/*__CONSULT__*/[]", safe(readJson(join(dir, "data", "albergue
 page = swap(page, "/*__INV__*/{}", safe(readJson(join(dir, "data", "investigacion-11-11.json"), {})));
 page = swap(page, "/*__NIGHT__*/{}", safe(readJson(join(dir, "data", "ocio-nocturno.json"), {})));
 page = swap(page, "/*__LLEGADAS__*/{}", safe(readJson(join(dir, "data", "llegadas.json"), {})));
+// Mascota (TravelMascot): código, configuración y dibujos fijos de la pantalla de carga y la página 404
+const mascotaJs = readFileSync(join(dir, "mascota", "mascota.js"), "utf8"), mascotaCfg = readJson(join(dir, "data", "mascota.json"), { activa: false });
+const TM = new Function(mascotaJs + "; return TravelMascot;")();
+page = swap(page, "/*__MASCOTA_JS__*/", mascotaJs);
+page = swap(page, "/*__MASCOTA__*/{}", safe(mascotaCfg));
+page = swap(page, "<!--__MASCOTA_CARGA__-->", TM.svg(Object.assign({}, mascotaCfg.posturas.sentadoSuelo.pose, { f: 1 }), { ink: "light", scale: 1.25, cls: "ld-masc" }));
+const tpl404 = join(dir, "web", "404.plantilla.html");
+if (existsSync(tpl404)) writeFileSync(join(dir, "web", "404.html"), swap(readFileSync(tpl404, "utf8"), "<!--__MASCOTA_404__-->", TM.svg(Object.assign({}, mascotaCfg.posturas.mapa.pose, { props: ["map-upside", "question"], h: 10, eyes: "wide" }), { ink: "light", scale: 2 })));
 writeFileSync(join(dir, "GoLiveIt-Planner.html"), page);
 
 const body = page

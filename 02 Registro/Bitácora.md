@@ -194,3 +194,5 @@ Una entrada por sesión de trabajo: qué se hizo, qué se aprendió y qué queda
 - **26/11:** `rediseno-v3` fusionada con `main` (avance rápido, incluye D-40 y D-41). Pruebas sin errores en `main`. Artefacto del Planner actualizado (versión 31).
 
 - **02/12 — D-43:** rediseño v4 «versión final»: portada a pantalla completa con fotos y buscador, vistas portada/explorador con «Atrás», secciones nuevas (cifras, destinos que os pegan, tipos de viaje, preguntas frecuentes, cierre y pie con legal), muchas animaciones, imagen para redes y página 404. Pruebas sin errores en escritorio, tableta y móvil. Fusionado con `main`, publicado en Netlify y artefacto actualizado.
+
+- **02/12 — D-44:** rediseño v5 en la rama `rediseno-v5`: tipografía Bricolage Grotesque + Figtree + Caveat, detalles dibujados a mano, «Mi viaje» solo con reserva, iconos arreglados y mascota interactiva (TravelMascot: 18 posturas, 7 sorpresas, reacciones y ubicaciones seguras). Pruebas sin errores. Pendiente: que Alberto la vea antes de fusionar y publicar.

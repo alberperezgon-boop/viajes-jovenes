@@ -1,0 +1,954 @@
+{
+  "_que_es": "Configuración de la mascota de Ruta16 (TravelMascot). Posturas: ángulos en grados (0 = hacia abajo, positivo = hacia delante). contacto: pies | asiento | manos | suelo. Ver 70 Prototipo/mascota/LEEME.md.",
+  "activa": true,
+  "escala": {
+    "movil": 0.78,
+    "tableta": 0.88,
+    "escritorio": 1
+  },
+  "esperaEntreReacciones": 350,
+  "autonomas": {
+    "min": 9000,
+    "max": 22000,
+    "parpadeo": [
+      2800,
+      7000
+    ]
+  },
+  "multiclic": {
+    "clics": 4,
+    "ventana": 2500,
+    "especiales": [
+      "confused",
+      "cross",
+      "hideLong",
+      "leave",
+      "sign"
+    ]
+  },
+  "huevos": {
+    "probabilidad": 0.07
+  },
+  "posturas": {
+    "caminar": {
+      "nombre": "Caminando con su mochila",
+      "peso": 3,
+      "pose": {
+        "t": 5,
+        "ab1": -24,
+        "ab2": 18,
+        "af1": 22,
+        "af2": 28,
+        "lb1": -22,
+        "lb2": -12,
+        "lf1": 22,
+        "lf2": -4
+      },
+      "reacciones": [
+        "surprised",
+        "look",
+        "wave",
+        "cap",
+        "stepback",
+        "wobble",
+        "hide",
+        "freeze"
+      ],
+      "autonomas": [
+        "march",
+        "look",
+        "pack",
+        "shake"
+      ],
+      "cerca": "cabeza"
+    },
+    "sentado": {
+      "nombre": "Sentado en el borde",
+      "peso": 3,
+      "pose": {
+        "contact": "asiento",
+        "t": -4,
+        "ab1": -28,
+        "ab2": 4,
+        "af1": 18,
+        "af2": 6,
+        "lb1": 78,
+        "lb2": -84,
+        "lf1": 86,
+        "lf2": -70
+      },
+      "reacciones": [
+        "surprised",
+        "look",
+        "armsup",
+        "wave",
+        "cap",
+        "wobble",
+        "freeze"
+      ],
+      "autonomas": [
+        "swing",
+        "look",
+        "sky",
+        "stretch"
+      ],
+      "cerca": "cabeza"
+    },
+    "pensando": {
+      "nombre": "Apoyado, pensando",
+      "peso": 2,
+      "pose": {
+        "contact": "asiento",
+        "t": 10,
+        "h": 8,
+        "ab1": -20,
+        "ab2": 0,
+        "af1": 38,
+        "af2": 132,
+        "lb1": 80,
+        "lb2": -80,
+        "lf1": 88,
+        "lf2": -76
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "wave",
+        "freeze",
+        "cap"
+      ],
+      "autonomas": [
+        "look",
+        "swing",
+        "sky"
+      ],
+      "cerca": "cabeza"
+    },
+    "asomado": {
+      "nombre": "Asomándose desde el borde",
+      "peso": 2,
+      "recorte": true,
+      "pose": {
+        "contact": "manos",
+        "t": 6,
+        "h": 4,
+        "ab1": 22,
+        "ab2": 140,
+        "af1": 34,
+        "af2": 128,
+        "lb1": -4,
+        "lf1": 6
+      },
+      "reacciones": [
+        "hide",
+        "look",
+        "freeze",
+        "hideLong"
+      ],
+      "autonomas": [
+        "look",
+        "blink"
+      ],
+      "cerca": "mirar"
+    },
+    "mapa": {
+      "nombre": "Mirando un mapa",
+      "peso": 3,
+      "pose": {
+        "h": 20,
+        "gy": 1,
+        "ab1": 34,
+        "ab2": 62,
+        "af1": 44,
+        "af2": 54,
+        "props": [
+          "map"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "wobble",
+        "stepback",
+        "freeze",
+        "hide"
+      ],
+      "autonomas": [
+        "readmap",
+        "look",
+        "shake"
+      ],
+      "cerca": "leer"
+    },
+    "senalando": {
+      "nombre": "Señalando un destino",
+      "peso": 2,
+      "pose": {
+        "h": -12,
+        "gy": -0.6,
+        "ab1": -10,
+        "ab2": 8,
+        "af1": 128,
+        "af2": 6,
+        "lb1": -8,
+        "lf1": 10
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "wave",
+        "cap",
+        "stepback",
+        "hide"
+      ],
+      "autonomas": [
+        "look",
+        "sky"
+      ],
+      "cerca": "cabeza"
+    },
+    "tumbado": {
+      "nombre": "Tumbado descansando",
+      "peso": 2,
+      "pose": {
+        "contact": "suelo",
+        "pack": false,
+        "t": -90,
+        "h": -6,
+        "ab1": -140,
+        "ab2": 120,
+        "af1": -160,
+        "af2": 132,
+        "lb1": 90,
+        "lb2": 0,
+        "lf1": 132,
+        "lf2": -96,
+        "props": [
+          "pack-ground"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "wave",
+        "freeze",
+        "armsup"
+      ],
+      "autonomas": [
+        "look",
+        "blink",
+        "sky"
+      ],
+      "cerca": "mirar"
+    },
+    "prismaticos": {
+      "nombre": "Mirando con prismáticos",
+      "peso": 2,
+      "pose": {
+        "h": -6,
+        "ab1": 66,
+        "ab2": 98,
+        "af1": 76,
+        "af2": 92,
+        "props": [
+          "binoculars"
+        ]
+      },
+      "reacciones": [
+        "surprised",
+        "stepback",
+        "wobble",
+        "look",
+        "hide"
+      ],
+      "autonomas": [
+        "look",
+        "shake"
+      ],
+      "cerca": "cabeza"
+    },
+    "foto": {
+      "nombre": "Haciendo una foto",
+      "peso": 2,
+      "pose": {
+        "h": -4,
+        "ab1": 60,
+        "ab2": 96,
+        "af1": 72,
+        "af2": 90,
+        "lb1": -12,
+        "lf1": 12,
+        "props": [
+          "camera"
+        ]
+      },
+      "reacciones": [
+        "surprised",
+        "stepback",
+        "look",
+        "wobble"
+      ],
+      "autonomas": [
+        "flip",
+        "look"
+      ],
+      "cerca": "cabeza"
+    },
+    "maleta": {
+      "nombre": "Arrastrando una maleta",
+      "peso": 2,
+      "pose": {
+        "t": 8,
+        "ab1": -42,
+        "ab2": 4,
+        "af1": 24,
+        "af2": 26,
+        "lb1": -18,
+        "lb2": -12,
+        "lf1": 22,
+        "lf2": -2,
+        "props": [
+          "suitcase"
+        ]
+      },
+      "reacciones": [
+        "surprised",
+        "look",
+        "wave",
+        "stepback",
+        "cap"
+      ],
+      "autonomas": [
+        "look",
+        "march",
+        "shake"
+      ],
+      "cerca": "cabeza"
+    },
+    "saludando": {
+      "nombre": "Saludando discretamente",
+      "peso": 2,
+      "pose": {
+        "h": -4,
+        "ab1": -10,
+        "ab2": 6,
+        "af1": 118,
+        "af2": 42,
+        "lb1": -6,
+        "lf1": 7
+      },
+      "reacciones": [
+        "wave",
+        "look",
+        "cap",
+        "surprised",
+        "hide"
+      ],
+      "autonomas": [
+        "look",
+        "shake"
+      ],
+      "cerca": "cabeza"
+    },
+    "tren": {
+      "nombre": "Esperando el tren",
+      "peso": 2,
+      "pose": {
+        "h": 16,
+        "gy": 1,
+        "ab1": -14,
+        "ab2": 30,
+        "af1": 48,
+        "af2": 96,
+        "lb1": 76,
+        "lb2": -78,
+        "lf1": 82,
+        "lf2": -70,
+        "props": [
+          "suitcase-seat",
+          "watch"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "wave",
+        "freeze"
+      ],
+      "autonomas": [
+        "look",
+        "feet",
+        "readmap"
+      ],
+      "cerca": "leer"
+    },
+    "avion": {
+      "nombre": "Con un avión de papel",
+      "peso": 2,
+      "pose": {
+        "h": -16,
+        "gy": -0.8,
+        "ab1": -12,
+        "ab2": 10,
+        "af1": 150,
+        "af2": 20,
+        "props": [
+          "plane"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "stepback",
+        "wobble"
+      ],
+      "autonomas": [
+        "throw",
+        "sky",
+        "look"
+      ],
+      "cerca": "cabeza"
+    },
+    "papeles": {
+      "nombre": "Revisando sus papeles",
+      "peso": 2,
+      "pose": {
+        "h": 22,
+        "gy": 1,
+        "ab1": 30,
+        "ab2": 70,
+        "af1": 40,
+        "af2": 60,
+        "props": [
+          "docs"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "stepback",
+        "freeze"
+      ],
+      "autonomas": [
+        "readmap",
+        "look",
+        "shake"
+      ],
+      "cerca": "leer"
+    },
+    "colgado": {
+      "nombre": "Colgado del borde",
+      "peso": 1,
+      "pose": {
+        "contact": "manos",
+        "t": 0,
+        "h": -6,
+        "ab1": 172,
+        "ab2": 4,
+        "af1": 176,
+        "af2": -2,
+        "lb1": -10,
+        "lb2": 6,
+        "lf1": 14,
+        "lf2": -14
+      },
+      "reacciones": [
+        "look",
+        "wobble",
+        "freeze"
+      ],
+      "autonomas": [
+        "feet",
+        "look"
+      ],
+      "cerca": "mirar"
+    },
+    "dormido": {
+      "nombre": "Durmiendo sobre la mochila",
+      "peso": 2,
+      "pose": {
+        "contact": "suelo",
+        "eyes": "closed",
+        "t": -52,
+        "h": 30,
+        "ab1": 50,
+        "ab2": 56,
+        "af1": 62,
+        "af2": 48,
+        "lb1": 90,
+        "lb2": -2,
+        "lf1": 70,
+        "lf2": -70,
+        "props": [
+          "zzz"
+        ]
+      },
+      "reacciones": [
+        "surprised",
+        "look",
+        "freeze"
+      ],
+      "autonomas": [],
+      "cerca": "dormir"
+    },
+    "alcanzar": {
+      "nombre": "Intentando alcanzar algo",
+      "peso": 1,
+      "pose": {
+        "h": -18,
+        "gy": -1.2,
+        "tip": 52,
+        "ab1": 120,
+        "ab2": 20,
+        "af1": 172,
+        "af2": -4,
+        "lb1": -2,
+        "lf1": 3,
+        "props": [
+          "star"
+        ]
+      },
+      "reacciones": [
+        "surprised",
+        "look",
+        "wobble",
+        "armsup"
+      ],
+      "autonomas": [
+        "sky",
+        "shake"
+      ],
+      "cerca": "cabeza"
+    },
+    "sentadoSuelo": {
+      "nombre": "Sentado en el suelo con el mapa",
+      "peso": 1,
+      "pose": {
+        "contact": "suelo",
+        "t": -6,
+        "h": 18,
+        "gy": 1,
+        "ab1": 30,
+        "ab2": 60,
+        "af1": 42,
+        "af2": 50,
+        "lb1": 86,
+        "lb2": -60,
+        "lf1": 80,
+        "lf2": -76,
+        "props": [
+          "map"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "armsup",
+        "wave"
+      ],
+      "autonomas": [
+        "readmap",
+        "look",
+        "feet"
+      ],
+      "cerca": "leer"
+    }
+  },
+  "huevosPascua": {
+    "maletaGrande": {
+      "nombre": "Con una maleta demasiado grande",
+      "pose": {
+        "t": 12,
+        "ab1": -40,
+        "ab2": 2,
+        "af1": 24,
+        "af2": 28,
+        "lb1": -20,
+        "lb2": -12,
+        "lf1": 22,
+        "lf2": -2,
+        "props": [
+          "suitcase-big"
+        ]
+      },
+      "reacciones": [
+        "surprised",
+        "look",
+        "wobble"
+      ],
+      "autonomas": [
+        "march",
+        "shake"
+      ],
+      "cerca": "cabeza",
+      "contacto": "pies"
+    },
+    "mapaGrande": {
+      "nombre": "Con un mapa demasiado grande",
+      "pose": {
+        "h": 4,
+        "ab1": 70,
+        "ab2": 30,
+        "af1": 76,
+        "af2": 20,
+        "props": [
+          "map-big"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "wobble",
+        "surprised"
+      ],
+      "autonomas": [
+        "shake",
+        "readmap"
+      ],
+      "cerca": "leer"
+    },
+    "paraguas": {
+      "nombre": "Protegiéndose de la lluvia",
+      "pose": {
+        "h": -6,
+        "ab1": -8,
+        "ab2": 30,
+        "af1": 50,
+        "af2": 100,
+        "props": [
+          "umbrella"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "surprised",
+        "stepback"
+      ],
+      "autonomas": [
+        "sky",
+        "shake"
+      ],
+      "cerca": "cabeza"
+    },
+    "alSol": {
+      "nombre": "Tomando el sol",
+      "pose": {
+        "contact": "suelo",
+        "pack": false,
+        "t": -90,
+        "h": -4,
+        "ab1": -140,
+        "ab2": 120,
+        "af1": -160,
+        "af2": 132,
+        "lb1": 90,
+        "lb2": 0,
+        "lf1": 94,
+        "lf2": 0,
+        "props": [
+          "sunglasses",
+          "pack-ground"
+        ]
+      },
+      "reacciones": [
+        "look",
+        "wave",
+        "freeze"
+      ],
+      "autonomas": [],
+      "cerca": "mirar"
+    },
+    "delReves": {
+      "nombre": "Asomándose del revés",
+      "pose": {
+        "flip": true,
+        "h": 6,
+        "ab1": -40,
+        "ab2": -10,
+        "af1": 40,
+        "af2": 20,
+        "lb1": -4,
+        "lf1": 4
+      },
+      "reacciones": [
+        "look",
+        "wobble",
+        "freeze"
+      ],
+      "autonomas": [
+        "look"
+      ],
+      "cerca": "mirar",
+      "colgante": true
+    },
+    "camaraFlash": {
+      "nombre": "Haciendo una foto con flash",
+      "pose": {
+        "h": -4,
+        "ab1": 60,
+        "ab2": 96,
+        "af1": 72,
+        "af2": 90,
+        "lb1": -12,
+        "lf1": 12,
+        "props": [
+          "camera"
+        ],
+        "flash": true
+      },
+      "reacciones": [
+        "surprised",
+        "look"
+      ],
+      "autonomas": [
+        "flip"
+      ],
+      "cerca": "cabeza"
+    },
+    "bandera": {
+      "nombre": "Con la bandera del destino",
+      "pose": {
+        "h": -6,
+        "ab1": -10,
+        "ab2": 8,
+        "af1": 110,
+        "af2": 40,
+        "props": [
+          "flag"
+        ]
+      },
+      "reacciones": [
+        "wave",
+        "look",
+        "surprised"
+      ],
+      "autonomas": [
+        "look",
+        "shake"
+      ],
+      "cerca": "cabeza",
+      "soloFicha": true
+    }
+  },
+  "ubicaciones": [
+    {
+      "id": "sep-ideas",
+      "vista": "inicio",
+      "ancla": ".doodle-sep[data-sep='ideas']",
+      "linea": "base",
+      "x": [
+        0.08,
+        0.92
+      ],
+      "peso": 3,
+      "posturas": [
+        "caminar",
+        "saludando",
+        "asomado",
+        "mapa",
+        "prismaticos",
+        "maleta",
+        "avion",
+        "alcanzar",
+        "sentadoSuelo",
+        "colgado"
+      ]
+    },
+    {
+      "id": "sep-como",
+      "vista": "inicio",
+      "ancla": ".doodle-sep[data-sep='como']",
+      "linea": "base",
+      "x": [
+        0.08,
+        0.92
+      ],
+      "peso": 3,
+      "posturas": [
+        "caminar",
+        "senalando",
+        "mapa",
+        "foto",
+        "tumbado",
+        "dormido",
+        "sentado",
+        "colgado",
+        "asomado",
+        "tren"
+      ]
+    },
+    {
+      "id": "sep-faq",
+      "vista": "inicio",
+      "ancla": ".doodle-sep[data-sep='faq']",
+      "linea": "base",
+      "x": [
+        0.08,
+        0.92
+      ],
+      "peso": 2,
+      "posturas": [
+        "papeles",
+        "pensando",
+        "sentado",
+        "dormido",
+        "tumbado",
+        "caminar",
+        "asomado"
+      ]
+    },
+    {
+      "id": "cifra",
+      "vista": "inicio",
+      "ancla": ".cifras .cfi:nth-child(4)",
+      "linea": "arriba",
+      "x": [
+        0.62,
+        0.86
+      ],
+      "peso": 2,
+      "posturas": [
+        "sentado",
+        "pensando",
+        "tumbado",
+        "dormido",
+        "saludando"
+      ]
+    },
+    {
+      "id": "faq-hueco",
+      "vista": "inicio",
+      "ancla": ".faq-grid .info-head",
+      "linea": "abajo",
+      "dy": 110,
+      "x": [
+        0.15,
+        0.6
+      ],
+      "peso": 2,
+      "posturas": [
+        "papeles",
+        "pensando",
+        "sentadoSuelo",
+        "dormido",
+        "tumbado"
+      ],
+      "minAncho": 1100,
+      "suelo": true
+    },
+    {
+      "id": "cierre",
+      "vista": "inicio",
+      "ancla": ".cta-in",
+      "linea": "abajo",
+      "dy": -48,
+      "x": [
+        0.68,
+        0.86
+      ],
+      "peso": 2,
+      "tinta": "light",
+      "posturas": [
+        "avion",
+        "saludando",
+        "caminar",
+        "senalando",
+        "maleta"
+      ],
+      "minAncho": 900,
+      "suelo": true
+    },
+    {
+      "id": "pie",
+      "vista": "inicio",
+      "ancla": ".foot-big",
+      "linea": "arriba",
+      "dy": 14,
+      "x": [
+        0.08,
+        0.5
+      ],
+      "peso": 2,
+      "posturas": [
+        "sentado",
+        "tumbado",
+        "dormido",
+        "caminar",
+        "pensando",
+        "alcanzar"
+      ]
+    },
+    {
+      "id": "mapa",
+      "vista": "lista",
+      "ancla": ".mapwrap",
+      "linea": "arriba",
+      "x": [
+        0.86,
+        0.95
+      ],
+      "peso": 1,
+      "posturas": [
+        "prismaticos",
+        "mapa",
+        "senalando",
+        "sentado",
+        "pensando"
+      ],
+      "minAncho": 1100,
+      "contenedor": ".explorer"
+    },
+    {
+      "id": "titular",
+      "vista": "ficha",
+      "ancla": ".dt-title",
+      "linea": "abajo",
+      "dy": -6,
+      "x": [
+        0.5,
+        0.74
+      ],
+      "peso": 1,
+      "posturas": [
+        "prismaticos",
+        "mapa",
+        "senalando"
+      ]
+    }
+  ],
+  "contextos": {
+    "ficha": {
+      "todo": [
+        "prismaticos",
+        "mapa",
+        "senalando"
+      ],
+      "vuelos": [
+        "tren",
+        "avion",
+        "maleta"
+      ],
+      "dormir": [
+        "dormido",
+        "tumbado"
+      ],
+      "ocio": [
+        "mapa",
+        "senalando",
+        "foto"
+      ],
+      "papeles": [
+        "papeles"
+      ],
+      "presupuesto": [
+        "papeles",
+        "pensando"
+      ]
+    },
+    "padres": {
+      "activa": false
+    },
+    "vacio": [
+      "prismaticos",
+      "mapa"
+    ]
+  }
+}

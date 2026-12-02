@@ -399,3 +399,24 @@ Cada decisión dice quién la tomó, con qué evidencia y qué la haría cambiar
 - **Reglas que se mantienen:** no hay opiniones ni valoraciones inventadas (las webs de referencia ponen testimonios; aquí no); precios «orientativos» y «ejemplo»; las preguntas frecuentes solo dicen lo que ya estaba en la demo (Pase 19,99 € del modelo del equipo, reservas de un adulto en cada web, nada de asesoría legal); privacidad y cookies describen lo que hace la demo de verdad (almacenamiento local, Google Fonts y OpenFreeMap, sin analítica). Todo lo que se mueve respeta «reducir movimiento» y el botón de pausa.
 - **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado); capturas en escritorio (1440 px), tableta (820 px) y móvil (390 px) sin desbordes y sin errores de JavaScript. El aviso «Buscando viajes…» no sale en las capturas sin ventana (el mapa retrasa el dibujo), aunque el código lo activa bien.
 - Rama `rediseno-v4`, fusionada con `main`. Publicado en goliveit-ruta16.netlify.app.
+
+## D-44. Rediseño v5: tipografía, detalles dibujados, «Mi viaje» con reserva, iconos y mascota (02/12/2026)
+
+- **Alberto:** cambiar la tipografía por una más juvenil y seria, con detalles como dibujados; que «Mi viaje» solo salga cuando haya reserva; arreglar iconos que se veían mal; e implementar una mascota interactiva (prompt de ChatGPT «Mascota interactiva y Motion Design»).
+- **Tipografía:** Bricolage Grotesque en titulares (con carácter pero sobria), Figtree en el texto, Caveat solo para notas a mano e IBM Plex Mono para etiquetas y datos.
+- **Detalles dibujados:** subrayados y círculos de rotulador que se dibujan al aparecer («pegan», «apetece», «lo decimos», «WhatsApp»), subrayado a mano bajo la ciudad de la portada, notas a mano («empezad por aquí», «deslizad, hay más», «con permiso de casa, claro»), chispas, separadores dibujados entre secciones, esquinas desiguales en tarjetas y botones principales con borde de tinta.
+- **«Mi viaje»:** solo aparece cuando hay una reserva hecha (simulada: al aprobarla la familia en la demo). Se guarda en el navegador y se borra con «Borrar mi plan guardado».
+- **Iconos:** las herramientas del mapa y las flechas del carrusel eran caracteres (⌂, ⏸, ←, →) y ahora son SVG; el avión del billete era un emoji y ahora está dibujado; iconos nuevos de familia y maleta.
+- **Mascota (TravelMascot):** la imagen de referencia del prompt no llegó, así que se diseñó un viajero original siguiendo su descripción: monigote de trazo fino, gorra violeta y mochila amarilla.
+  - 18 posturas y 7 sorpresas poco frecuentes (7 %).
+  - Se apoya en la estructura de la web: separadores, una tarjeta de cifras, el hueco de las preguntas, el cierre, el pie, el borde del mapa y el titular de la ficha.
+  - Cambia de sitio y postura en cada carga sin repetir la anterior.
+  - Reacciona al pulsarla (10 reacciones y 5 especiales tras varios clics) y al acercarse el ratón; de vez en cuando hace algo por su cuenta.
+  - En la ficha cambia de postura según la pestaña. No sale en el modo padres.
+  - Nunca tapa textos, botones, formularios ni mapas: si no hay sitio, no aparece.
+  - Respeta «reducir movimiento» y la pausa, se puede ocultar desde el pie y no registra nada.
+  - Hoja de personaje y de movimiento en `70 Prototipo/mascota/hoja-personaje.html`; documentación en `mascota/LEEME.md`; configuración en `data/mascota.json`.
+  - También sale en la pantalla de carga y en la página 404, con el mapa del revés.
+- **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado); escritorio, tableta y móvil sin desbordes; reserva simulada → «Mi viaje» aparece y sigue tras recargar.
+- **Sin comprobar:** reacciones al pasar el ratón y animaciones propias vistas a ojo (no se pueden capturar sin ventana).
+- Rama `rediseno-v5`, sin fusionar ni publicar: falta que Alberto la vea.

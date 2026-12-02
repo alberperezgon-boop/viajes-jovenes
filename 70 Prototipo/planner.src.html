@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:ital,wght@0,400..800;1,400..600&family=Caveat:wght@500..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Ruta16 Planner. Escritorio primero: panel de viaje | mapa central | viajes posibles. Cobalto + mandarina, mapa como lienzo. */
 :root {
@@ -1220,13 +1220,94 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
   .b2, .b3 { display: none; }
   .totop { right: 14px; bottom: 14px; width: 46px; height: 46px; }
 }
+
+/* ===== Rediseño v5 02/12/2026 · tipografía juvenil y seria, detalles dibujados a mano y mascota =====
+   Bricolage Grotesque (titulares: con carácter, pero sobria) + Figtree (texto: clara y cercana) + Caveat (solo notas a mano)
+   + IBM Plex Mono (etiquetas y datos). Los detalles dibujados son SVG con trazo de rotulador que se «dibujan» al aparecer. */
+:root, :root[data-theme="light"] { --f-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; --f-body: "Figtree", "Segoe UI", system-ui, sans-serif; --f-hand: "Caveat", "Segoe Print", cursive; }
+html { overflow-x: clip; }
+body, body.cover-on { font-family: var(--f-body); font-size: 15px; }
+h1, h2, h3, .pt-h1 { font-family: var(--f-display); font-optical-sizing: auto; font-stretch: 100%; }
+.pt-h1 { font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
+.info-head h2, .cta-in h2 { font-weight: 750; letter-spacing: -0.042em; }
+h3, .rc-name, .tp b, .cfi b { font-weight: 700; }
+.mainnav a, .tbtn, .btn, .pts-go { font-family: var(--f-body); }
+.btn { font-weight: 700; }
+
+/* ---- Trazos a mano ---- */
+.hd { position: relative; display: inline-block; white-space: nowrap; }
+.hd-svg { position: absolute; pointer-events: none; overflow: visible; z-index: -1; }
+.hd-under .hd-svg { left: -3%; width: 106%; bottom: -0.16em; height: 0.34em; }
+.hd-circle .hd-svg { left: -11%; width: 122%; top: -16%; height: 134%; z-index: 0; }
+.hd-svg path { fill: none; stroke: var(--hd, var(--ver)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease) 0.5s; }
+.in .hd-svg path, .hd.in .hd-svg path { stroke-dashoffset: 0; }
+.hd-svg path + path { transition-delay: 1.1s; stroke-width: 2; }
+.cta-in .hd { --hd: var(--yel); }
+.pt-city::after { height: 0.24em; bottom: -0.1em; left: -2%; right: -2%; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C 45 7, 90 19, 130 11 S 185 9, 197 13' fill='none' stroke='%23FFD84D' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M28 20 C 80 15, 140 21, 186 17' fill='none' stroke='%23FFD84D' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; }
+.note { font-family: var(--f-hand); font-weight: 600; font-size: 1.55rem; line-height: 1; color: var(--brand); margin: 0; display: inline-flex; align-items: flex-end; gap: 4px; transform: rotate(-3deg); pointer-events: none; }
+.note svg { width: 44px; height: 34px; overflow: visible; }
+.note svg path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.n-hero { color: var(--yel); justify-self: end; margin: -14px 150px -16px 0; animation: v4up 0.8s 0.9s var(--ease) both; }
+.n-rail { margin: 0 0 32px; align-self: end; }
+.n-cta { color: var(--yel); margin-top: -4px; }
+.spark { position: absolute; width: 38px; height: 38px; overflow: visible; pointer-events: none; }
+.spark path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.pt-in .spark { color: var(--yel); left: -30px; top: 40px; animation: v4pop 0.7s 1s var(--spring) both; }
+.cta-in .spark { color: var(--yel); right: 34%; top: 40px; }
+
+/* ---- Separadores dibujados (también son sitios donde vive la mascota) ---- */
+.doodle-sep { position: relative; max-width: 1280px; height: 104px; margin: 0 auto; padding: 0 40px; }
+.doodle-sep > svg.sep-line { position: absolute; left: 40px; right: 40px; bottom: 9px; width: calc(100% - 80px); height: 16px; overflow: visible; }
+.sep-line path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease); opacity: 0.85; }
+.doodle-sep.in .sep-line path { stroke-dashoffset: 0; }
+.sep-dood { position: absolute; left: 40px; bottom: 22px; width: 54px; height: 40px; overflow: visible; color: var(--brand); }
+.sep-dood path, .sep-dood circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.doodle-sep + .info { padding-top: 40px; }
+.cifras + .doodle-sep { margin-top: 12px; }
+
+/* ---- Toques de papel: esquinas desiguales y pegatinas con borde de tinta ---- */
+.cfi, .tp, .steps4 li, .faq-list details, .pcard { border-radius: 22px 27px 21px 25px / 25px 21px 27px 22px; }
+.rc-ph { border-radius: 24px 28px 22px 26px / 26px 22px 28px 24px; }
+.pts-go, .cta-in .btn.pop, .fam-cta .btn.pop { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.pts-go:hover, .cta-in .btn.pop:hover, .fam-cta .btn.pop:hover { box-shadow: 5px 5px 0 var(--ink); transform: translate(-1px, -2px); }
+.rc-top { border: 1.5px solid var(--ink); }
+.kicker { display: inline-flex; align-items: center; gap: 8px; }
+.kicker::before { content: ""; width: 18px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M1 6 C 4 2, 6 9, 9 5 S 14 2, 17 5' fill='none' stroke='%23E2493A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+.cta-in .kicker::before, .pt-kicker::before { display: none; }
+
+/* ---- Iconos ---- */
+.maptools button svg, .rn svg { width: 18px; height: 18px; display: block; margin: auto; }
+.rn svg path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#mytrip[hidden] { display: none !important; }
+#mytrip.appear { animation: v4pop 0.6s var(--spring) both; }
+
+/* ---- Mascota ---- */
+.mascota { position: absolute; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease); }
+.mascota.in { opacity: 1; }
+.mascota svg { display: block; overflow: visible; }
+.mascota-b { position: absolute; pointer-events: auto; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; }
+.mascota-b:focus-visible { outline: 2px dashed var(--brand); outline-offset: 3px; }
+.mascota.light .mascota-b:focus-visible { outline-color: #fff; }
+.mascota .m-z { animation: mz 2.6s ease-in-out infinite; }
+.mascota .m-z:nth-child(2) { animation-delay: 0.4s; } .mascota .m-z:nth-child(3) { animation-delay: 0.8s; }
+@keyframes mz { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.paused .mascota .m-z { animation: none; }
+.ld-masc { display: block; margin-bottom: -6px; animation: v4up 0.6s var(--ease) both; }
+
+@media (max-width: 1100px) { .n-hero { margin-right: 20px; } .doodle-sep { padding: 0 24px; } .doodle-sep > svg.sep-line { left: 24px; right: 24px; width: calc(100% - 48px); } }
+@media (max-width: 700px) {
+  .n-hero { font-size: 1.3rem; margin: -8px 4px -10px 0; } .note svg { width: 34px; height: 28px; }
+  .pt-in .spark { display: none; }
+  .doodle-sep { height: 92px; padding: 0 16px; } .doodle-sep > svg.sep-line { left: 16px; right: 16px; width: calc(100% - 32px); } .sep-dood { left: 16px; }
+  .n-rail { display: none; }
+}
 </style>
 
 <div class="app">
-<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol><symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 7h6M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol><symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 10h18M8 4v6M16 4v6"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol><symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5s-3.2-1.9-3.2-3.9a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2-3.2 3.9-3.2 3.9z"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-luggage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5M8 20v1.5M16 20v1.5"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-trolley" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12h11.2L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol></defs></svg>
+<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol><symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 7h6M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol><symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 10h18M8 4v6M16 4v6"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol><symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="6" r="2.5"/><circle cx="16.5" cy="6" r="2.5"/><circle cx="12" cy="12.6" r="1.9"/><path d="M3 20v-3.5A4.5 4.5 0 0 1 7.5 12h.5M21 20v-3.5a4.5 4.5 0 0 0-4.5-4.5H16M8.5 21v-1.6a3.5 3.5 0 0 1 7 0V21"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-luggage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="7.5" width="13" height="12" rx="2.5"/><path d="M9.5 7.5V5.2c0-.7.5-1.2 1.2-1.2h2.6c.7 0 1.2.5 1.2 1.2v2.3M5.5 12.5h13"/><circle cx="8.5" cy="21" r="0.6"/><circle cx="15.5" cy="21" r="0.6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-trolley" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12h11.2L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol></defs></svg>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div id="progress" aria-hidden="true"></div>
-  <div class="loader" id="loader" aria-hidden="true"><div class="ld-in"><svg viewBox="0 0 200 70"><path class="ld-path" d="M8 60 C 60 60, 70 12, 110 20 S 180 50, 192 10"/><path class="ld-mask" d="M8 60 C 60 60, 70 12, 110 20 S 180 50, 192 10"/><circle class="ld-dot" cx="8" cy="60" r="5"/><circle class="ld-dot" cx="192" cy="10" r="5"/></svg><span class="ld-t">Ruta16</span><span class="ld-s">Preparando la ruta…</span></div></div>
+  <div class="loader" id="loader" aria-hidden="true"><div class="ld-in"><!--__MASCOTA_CARGA__--><svg viewBox="0 0 200 70"><path class="ld-path" d="M8 60 C 60 60, 70 12, 110 20 S 180 50, 192 10"/><path class="ld-mask" d="M8 60 C 60 60, 70 12, 110 20 S 180 50, 192 10"/><circle class="ld-dot" cx="8" cy="60" r="5"/><circle class="ld-dot" cx="192" cy="10" r="5"/></svg><span class="ld-t">Ruta16</span><span class="ld-s">Preparando la ruta…</span></div></div>
   <header class="top">
     <a class="brand" href="#inicio" aria-label="Ruta16, ir a la portada"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" aria-hidden="true" focusable="false"><path fill="#5B3DF5" fill-rule="evenodd" d="M22 6h32a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6H22L6 42V22Zm-6 26a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z"/><g fill="none" stroke="#F6F5FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 24l5-4v24"/><path d="M53 20c-7 0-11 6-11 14m0 2a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/></g><g fill="none" stroke="#14122B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 0)"><path d="M4 50V26m0 9c0-6 5-9 12-9"/><path d="M28 26v12a10 10 0 0 0 20 0V26m0 0v24"/><path d="M62 14v26a10 10 0 0 0 10 10h3M56 27h17"/><path d="M107 38a12 12 0 1 1-24 0a12 12 0 1 1 24 0M107 26v24"/></g><g fill="none" stroke="#5B3DF5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 0)"><path d="M122 20l7-6v36"/><path d="M165 14c-11 0-18 9-18 22m0 2a12 12 0 1 0 24 0a12 12 0 1 0-24 0"/></g></svg></a>
     <nav class="mainnav" aria-label="Secciones">
@@ -1235,7 +1316,7 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
     <span class="spacer"></span>
     <span class="tag"><b class="demo-b">Demo</b></span>
     <button type="button" class="tbtn" data-open="how">¿Cómo va esto?</button>
-    <button type="button" class="tbtn" id="mytrip">🧳 Mi viaje <span class="tbadge" id="mytrip-n"></span></button>
+    <button type="button" class="tbtn" id="mytrip" hidden>🧳 Mi viaje <span class="tbadge" id="mytrip-n"></span></button>
     <button type="button" class="tbtn solid" data-open="papeles">Papeleo y posibles líos</button>
   </header>
 
@@ -1247,7 +1328,9 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
     <div class="pt-in">
       <p class="pt-kicker"><span class="pt-dot" aria-hidden="true"></span>Para viajar con 16 y 17 años, sin adultos</p>
       <h1 class="pt-h1"><span class="ln"><span>Vuestro primer</span></span> <span class="ln"><span>gran viaje,</span></span> <span class="ln"><span>a <span class="pt-city" id="pt-city" aria-hidden="true">Lisboa</span><span class="sr-only">Europa</span>.</span></span></h1>
+      <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v9M20 27v9M4 20h9M27 20h9"/></svg>
       <p class="pt-lead">Destinos, transporte, sitios para dormir y planes que valen para vuestra edad. Cada norma con su fuente, y el papeleo claro para que en casa digan que sí.</p>
+      <p class="note n-hero" aria-hidden="true">empezad por aquí <svg viewBox="0 0 44 34" aria-hidden="true"><path d="M4 6 C 18 2, 30 8, 30 20 C 30 24, 29 27, 27 30"/><path d="M21 25 L27 31 L33 24"/></svg></p>
       <form class="pt-search" id="pt-search" role="search" aria-label="Buscar un viaje" novalidate>
         <div class="pts-f pts-o"><label for="pt-origin">Salís de</label><input id="pt-origin" list="cities-dl" autocomplete="off" placeholder="Vuestra ciudad o pueblo"></div>
         <div class="pts-f"><label for="pt-date">¿Cuándo?</label><input id="pt-date" type="date"></div>
@@ -1276,16 +1359,18 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
     <div class="cfi reveal" style="--i:3"><b>16-17</b><span>años: todo está pensado para esa edad, y lo que no vale no sale</span></div>
   </section>
 
+  <div class="doodle-sep home-sec" data-sep="ideas" aria-hidden="true"><svg class="sep-dood" viewBox="0 0 54 40"><path d="M4 34 C 14 30, 18 18, 30 16" stroke-dasharray="2 4"/><path d="M30 10 L46 6 L38 20 L35 14 Z"/></svg><svg class="sep-line" viewBox="0 0 1200 16" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 120 4, 230 13, 360 8 S 610 4, 770 10 S 1040 13, 1198 7"/></svg></div>
   <section class="info home-sec" id="ideas" aria-labelledby="ideas-t">
     <div class="sec-row">
-      <div class="info-head reveal"><p class="kicker">Ideas para empezar</p><h2 id="ideas-t">Destinos que os pegan.</h2><p class="lead2" id="rail-sub"></p></div>
-      <div class="rail-nav reveal"><button type="button" class="rn" id="rail-prev" aria-label="Destinos anteriores">←</button><button type="button" class="rn" id="rail-next" aria-label="Más destinos">→</button></div>
+      <div class="info-head reveal"><p class="kicker">Ideas para empezar</p><h2 id="ideas-t">Destinos que os <span class="hd hd-circle">pegan</span>.</h2><p class="lead2" id="rail-sub"></p></div>
+      <div class="rail-nav reveal"><button type="button" class="rn" id="rail-prev" aria-label="Destinos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.5 C 15 11.5, 9 12.8, 4.5 12 M10 6.5 C 8 8.5, 6 10.5, 4 12.2 C 6 14, 8 16, 10.2 18"/></svg></button><button type="button" class="rn" id="rail-next" aria-label="Más destinos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 C 9 12.5, 15 11.2, 19.5 12 M14 5.8 C 16 8, 18 10, 20 11.8 C 18 13.8, 16 16, 13.8 18.2"/></svg></button></div>
+      <p class="note n-rail" aria-hidden="true">deslizad, hay más</p>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Destinos recomendados"></div>
   </section>
 
   <section class="info home-sec" id="tipos" aria-labelledby="tipos-t">
-    <div class="info-head reveal"><p class="kicker">Por tipo de viaje</p><h2 id="tipos-t">¿Qué os apetece?</h2></div>
+    <div class="info-head reveal"><p class="kicker">Por tipo de viaje</p><h2 id="tipos-t">¿Qué os <span class="hd hd-under">apetece</span>?</h2></div>
     <div class="tipos-grid" id="tipos-grid"></div>
   </section>
 
@@ -1314,7 +1399,7 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
     <section class="mapwrap" aria-label="Mapa">
       <div id="map"></div>
       <span class="seg mapseg" role="group" aria-label="Tipo de mapa" id="mapmode"></span>
-      <div class="maptools"><button type="button" id="zin" aria-label="Acercar">+</button><button type="button" id="zout" aria-label="Alejar">−</button><button type="button" id="zeu" aria-label="Ver Europa">⌂</button><button type="button" id="pause" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">⏸</button></div>
+      <div class="maptools"><button type="button" id="zin" aria-label="Acercar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="zout" aria-label="Alejar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="zeu" aria-label="Ver Europa" title="Ver Europa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg></button><button type="button" id="pause" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button></div>
       <div class="maplegend" id="maplegend"></div>
       <div class="attrib" id="attrib"></div>
       <div class="toast" id="toast" hidden role="status"></div>
@@ -1322,6 +1407,7 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
     <button type="button" class="fab-map" id="fab-map" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span>Mapa</span></button>
   </section>
 
+  <div class="doodle-sep home-sec" data-sep="como" aria-hidden="true"><svg class="sep-dood" viewBox="0 0 54 40"><circle cx="16" cy="18" r="7"/><path d="M16 4v4M16 28v4M2 18h4M26 18h4M6 8l3 3M26 8l-3 3"/></svg><svg class="sep-line" viewBox="0 0 1200 16" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 120 4, 230 13, 360 8 S 610 4, 770 10 S 1040 13, 1198 7"/></svg></div>
   <section class="info home-sec" id="como" aria-labelledby="como-t">
     <div class="info-head reveal"><p class="kicker">Cómo funciona</p><h2 id="como-t">Todo empieza con un plan.</h2></div>
     <ol class="steps4">
@@ -1363,7 +1449,7 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
   </section>
 
   <section class="info home-sec src" id="fuentes" aria-labelledby="src-t">
-    <div class="info-head reveal"><p class="kicker">Cómo lo comprobamos</p><h2 id="src-t">Lo que no sabemos, lo decimos.</h2></div>
+    <div class="info-head reveal"><p class="kicker">Cómo lo comprobamos</p><h2 id="src-t">Lo que no sabemos, <span class="hd hd-under">lo decimos</span>.</h2></div>
     <div class="src-grid">
       <div class="reveal labels">
         <p><span class="lab l-v">VERIFICADO</span> Leído en la fuente oficial, con fecha.</p>
@@ -1380,6 +1466,7 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
     </div>
   </section>
 
+  <div class="doodle-sep home-sec" data-sep="faq" aria-hidden="true"><svg class="sep-dood" viewBox="0 0 54 40"><path d="M10 14 C 10 6, 24 6, 24 13 C 24 18, 17 18, 17 24"/><circle cx="17" cy="31" r="1.2"/></svg><svg class="sep-line" viewBox="0 0 1200 16" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 120 4, 230 13, 360 8 S 610 4, 770 10 S 1040 13, 1198 7"/></svg></div>
   <section class="info home-sec" id="faq" aria-labelledby="faq-t">
     <div class="faq-grid">
       <div class="info-head reveal"><p class="kicker">Preguntas frecuentes</p><h2 id="faq-t">Lo que siempre nos preguntan.</h2><p class="lead2">Y si os queda alguna duda sobre normas o papeles, está todo con su fuente en el papeleo.</p><button type="button" class="btn pop" data-open="papeles">Ver el papeleo</button></div>
@@ -1400,8 +1487,10 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
       <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span>
       <span class="cta-plane" aria-hidden="true"><svg class="ic"><use href="#i-plane"/></svg></span>
       <p class="kicker">¿Listos?</p>
-      <h2 id="cta-t">Que vuestro primer viaje no se quede en el grupo de WhatsApp.</h2>
+      <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v9M20 27v9M4 20h9M27 20h9M9 9l5 5M26 26l5 5"/></svg>
+      <h2 id="cta-t">Que vuestro primer viaje no se quede en el grupo de <span class="hd hd-circle">WhatsApp</span>.</h2>
       <p>Montad el plan en dos minutos y enseñádselo en casa con todo a la vista.</p>
+      <p class="note n-cta" aria-hidden="true">(con permiso de casa, claro)</p>
       <div class="row"><button type="button" class="btn pop" data-go="start">Empezar ahora</button><button type="button" class="btn cta-ghost" data-go="demo">Ver un ejemplo</button></div>
     </div>
   </section>
@@ -1414,7 +1503,7 @@ body.searching #results { opacity: 0.15; filter: blur(3px); }
       </div>
       <nav aria-label="Producto"><h4>Producto</h4><ul><li><a href="#explorar">Explorar destinos</a></li><li><a href="#ideas">Ideas</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#pase">El Pase</a></li></ul></nav>
       <nav aria-label="Ayuda"><h4>Ayuda</h4><ul><li><a href="#familias">Para familias</a></li><li><button type="button" data-open="papeles">Papeleo y posibles líos</button></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#fuentes">Cómo lo comprobamos</a></li></ul></nav>
-      <nav aria-label="Legal"><h4>Legal</h4><ul><li><button type="button" data-legal="aviso">Aviso legal</button></li><li><button type="button" data-legal="privacidad">Privacidad</button></li><li><button type="button" data-legal="cookies">Cookies</button></li><li><button type="button" id="pause-all" aria-pressed="false">Pausar animaciones</button></li></ul></nav>
+      <nav aria-label="Legal"><h4>Legal</h4><ul><li><button type="button" data-legal="aviso">Aviso legal</button></li><li><button type="button" data-legal="privacidad">Privacidad</button></li><li><button type="button" data-legal="cookies">Cookies</button></li><li><button type="button" id="mascot-toggle" aria-pressed="false">Ocultar la mascota</button></li><li><button type="button" id="pause-all" aria-pressed="false">Pausar animaciones</button></li></ul></nav>
     </div>
     <p class="foot-big" aria-hidden="true">Ruta16</p>
     <div class="foot-bottom"><span>© 2026 Ruta16 · Demo: no reserva ni cobra nada.</span><span>Fotos de Wikimedia Commons (crédito en cada ficha) · Mapa © OpenStreetMap · OpenFreeMap</span></div>
@@ -2433,7 +2522,7 @@ Reglas de extracción:
     return `<div class="fhero${PHOTOS[a.k] ? " ph-" + a.k : ""}" style="${PHOTOS[a.k] ? "background-position:" + PHOTO[a.k].pos : ""}">
       <svg viewBox="0 0 320 90" class="fhero-arc" aria-hidden="true"><path id="arc-${a.k}" d="M30,72 Q160,-6 290,72" fill="none" stroke="rgb(255 255 255 / 0.85)" stroke-width="2" stroke-dasharray="5 6" class="arc-dash"/>
         <circle cx="30" cy="72" r="5" fill="#fff"/><circle cx="290" cy="72" r="5" fill="var(--pop)"/>
-        <g><text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff">✈</text>${anim ? `<animateMotion dur="6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1"><mpath href="#arc-${a.k}"/></animateMotion>` : `<animateMotion dur="0.01s" fill="freeze" keyPoints="0.55;0.55" keyTimes="0;1" rotate="auto"><mpath href="#arc-${a.k}"/></animateMotion>`}</g></svg>
+        <g><path d="M-9 -5.5 L10 0 L-9 5.5 L-5 0 Z" fill="#fff" stroke="#1B1930" stroke-width="1.2" stroke-linejoin="round"/>${anim ? `<animateMotion dur="6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1"><mpath href="#arc-${a.k}"/></animateMotion>` : `<animateMotion dur="0.01s" fill="freeze" keyPoints="0.55;0.55" keyTimes="0;1" rotate="auto"><mpath href="#arc-${a.k}"/></animateMotion>`}</g></svg>
       <div class="fhero-codes"><b>${realAir()}</b><b>${destAir(a.d)}</b></div>
       <div class="fhero-cap">${esc(originName())} → ${esc(a.d.city)} · ${dmy(state.date)} – ${dmy(back)} · ${pl(state.group.length, "viajero", "viajeros")} de ${[...new Set(state.group.map(m => m.age))].join(" y ")} años</div></div>`;
   }
@@ -2814,7 +2903,7 @@ Reglas de extracción:
   const STORE = "goliveit-planner-v1";
   function save() {
     if (!state.touched || state.family || state.shared) return;
-    try { localStorage.setItem(STORE, JSON.stringify({ v: 1, group: state.group.map(m => ({ id: m.id, name: m.name, age: m.age, nat: m.nat, likes: [...m.likes], me: !!m.me })), origin: state.origin, city: state.city, days: state.days, date: state.date, budget: state.budget, cart: state.cart, checks: [...state.checks], pot: state.pot })); } catch (e) { /* sin almacenamiento */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ v: 1, group: state.group.map(m => ({ id: m.id, name: m.name, age: m.age, nat: m.nat, likes: [...m.likes], me: !!m.me })), origin: state.origin, city: state.city, days: state.days, date: state.date, budget: state.budget, cart: state.cart, checks: [...state.checks], pot: state.pot, booked: state.booked || null })); } catch (e) { /* sin almacenamiento */ }
   }
   function load() {
     try {
@@ -2823,13 +2912,13 @@ Reglas de extracción:
       state.group = [me, ...j.group.filter(m => m !== g0).map((m, i) => ({ id: i + 2, name: "Persona " + (i + 2), age: +m.age || 17, nat: "ES", likes: new Set(m.likes || []) }))];
       if (ORIGINS[j.origin]) state.origin = j.origin; state.city = j.city && Array.isArray(j.city.c) ? j.city : null; state.days = Math.max(2, Math.min(7, +j.days || 4)); if (/^\d{4}-\d{2}-\d{2}$/.test(j.date || "")) state.date = j.date;
       state.budget = Math.max(100, Math.min(700, +j.budget || 250)); if (j.cart && DEST[j.cart.k]) state.cart = { k: j.cart.k, fl: j.cart.fl || null, st: j.cart.st || null };
-      state.checks = new Set(Array.isArray(j.checks) ? j.checks : []); state.pot = j.pot && typeof j.pot === "object" ? j.pot : {}; state.nextId = state.group.length + 1; state.parsed = null; return true;
+      state.checks = new Set(Array.isArray(j.checks) ? j.checks : []); state.booked = j.booked && DEST[j.booked.k] ? j.booked : null; state.pot = j.pot && typeof j.pot === "object" ? j.pot : {}; state.nextId = state.group.length + 1; state.parsed = null; return true;
     } catch (e) { return false; }
   }
   function forget() { try { localStorage.removeItem(STORE); } catch (e) { /* nada */ } }
 
   /* ===== Destino del «Mi viaje»: el abierto, el de la cesta o el mejor que os sale ===== */
-  function tripDest() { const k = state.sel && DEST[state.sel].verified ? state.sel : state.cart.k || (rankAll().viable[0] || {}).k; if (!k) return null; const a = analyse(k); return a.score != null ? a : null; }
+  function tripDest() { const k = state.booked && DEST[state.booked.k] ? state.booked.k : state.sel && DEST[state.sel].verified ? state.sel : state.cart.k || (rankAll().viable[0] || {}).k; if (!k) return null; const a = analyse(k); return a.score != null ? a : null; }
 
   /* ===== Checklist: papeles por edad y destino + maleta ===== */
   function checklist(a) {
@@ -2887,7 +2976,7 @@ Reglas de extracción:
       <div class="row between"><button type="button" class="btn ghost sm" id="trip-reset">Borrar mi plan guardado</button><button type="button" class="btn sm" data-close>Cerrar</button></div>`;
     const d = $("#sheet"); if (!d.open) d.showModal();
   }
-  function renderTripBadge() { const a = tripDest(), b = $("#mytrip-n"); if (!b) return; if (!a) { b.textContent = ""; return; } const p = progress(a); b.textContent = p.done + "/" + p.total; }
+  function renderTripBadge() { const a = tripDest(), b = $("#mytrip-n"), mt = $("#mytrip"); if (mt) { const was = mt.hidden; mt.hidden = !state.booked; if (was && !mt.hidden) { mt.classList.remove("appear"); void mt.offsetWidth; mt.classList.add("appear"); } } if (!b) return; if (!a) { b.textContent = ""; return; } const p = progress(a); b.textContent = p.done + "/" + p.total; }
 
   function update(animate) { renderLeft(); renderResults(animate); renderModes(); refreshMap(); renderTripBadge(); save(); }
   document.addEventListener("click", () => { state.touched = true; setTimeout(() => { save(); renderTripBadge(); }, 0); });
@@ -2948,7 +3037,7 @@ Reglas de extracción:
     else if (t.id === "ask-copy") { const id = $("#sheet-in").dataset.ask, c = id && stayCtx(id); if (!c) return; const x = askText(c), msg = m => { const el = $("#ask-msg"); if (el) el.textContent = m; }; try { navigator.clipboard.writeText(x.subject + "\n\n" + x.body).then(() => msg("Copiado: asunto y texto."), () => msg("No se pudo copiar.")); } catch (e) { msg("No se pudo copiar."); } }
     else if (t.id === "checkout") { state.co = { step: 1, checks: new Set() }; openCheckout(); }
     else if (t.id === "co-send") { state.co.step = 2; openCheckout(); }
-    else if (t.id === "co-approve") { state.co.step = 3; openCheckout(); }
+    else if (t.id === "co-approve") { state.co.step = 3; state.booked = { k: state.sel || state.cart.k, fl: state.cart.fl, st: state.cart.st, date: state.date }; state.touched = true; save(); renderTripBadge(); openCheckout(); }
     else if (d.back !== undefined) { state.sel = null; update(true); flyEurope(); }
     else if (d.tab) { state.tab = d.tab; renderResults(); }
     else if (d.like) { const [id, k] = d.like.split(":"); const m = state.group.find(x => String(x.id) === id); if (m) { m.likes.has(k) ? m.likes.delete(k) : m.likes.add(k); update(); } }
@@ -2958,7 +3047,7 @@ Reglas de extracción:
     else if (d.open === "papeles") openPapeles();
     else if (t.id === "mytrip") openMyTrip();
     else if (t.id === "share-copy") { const a = tripDest(); const msg = x => { const el = $("#share-msg"); if (el) el.textContent = x; }; try { navigator.clipboard.writeText(shareText(a)).then(() => msg("Copiado."), () => msg("No se pudo copiar.")); } catch (e) { msg("No se pudo copiar."); } }
-    else if (t.id === "trip-reset") { forget(); state.checks = new Set(); state.cart = { k: null, fl: null, st: null }; $("#sheet").close(); update(); toast("Plan borrado de este navegador."); }
+    else if (t.id === "trip-reset") { forget(); state.checks = new Set(); state.booked = null; state.cart = { k: null, fl: null, st: null }; $("#sheet").close(); update(); toast("Plan borrado de este navegador."); }
     else if (d.open === "how") openHow();
     else if (d.open === "compare") openCompare();
     else if (d.close !== undefined) $("#sheet").close();
@@ -2974,7 +3063,7 @@ Reglas de extracción:
     else if (t.id === "zin") map && map.zoomIn();
     else if (t.id === "zout") map && map.zoomOut();
     else if (t.id === "zeu") { state.sel = null; update(); flyEurope(); }
-    else if (t.id === "pause") { const p = document.documentElement.classList.toggle("paused"); t.setAttribute("aria-pressed", String(p)); t.textContent = p ? "▶" : "⏸"; t.setAttribute("aria-label", p ? "Reanudar animaciones" : "Pausar animaciones"); t.title = t.getAttribute("aria-label"); animateArcs(); }
+    else if (t.id === "pause") { const p = document.documentElement.classList.toggle("paused"); t.setAttribute("aria-pressed", String(p)); t.innerHTML = p ? "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg>" : "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14M15 5v14\"/></svg>"; t.setAttribute("aria-label", p ? "Reanudar animaciones" : "Pausar animaciones"); t.title = t.getAttribute("aria-label"); animateArcs(); }
   });
   document.addEventListener("change", ev => {
     const el = ev.target;
@@ -3783,6 +3872,93 @@ Reglas de extracción:
 
     /* Pantalla de carga */
     const ld = $("#loader"); if (ld) { if (reduced()) ld.remove(); else setTimeout(() => { ld.classList.add("done"); setTimeout(() => ld.remove(), 700); }, 950); }
+  })();
+  /*__MASCOTA_JS__*/
+  const MASCOTA_CFG = /*__MASCOTA__*/{};
+  (function v5() {
+    const q = (s, c = document) => c.querySelector(s), qa = (s, c = document) => [...c.querySelectorAll(s)];
+    /* Trazos a mano en los titulares y separadores que se dibujan al aparecer */
+    const HD = { under: '<path pathLength="1" d="M2 62 C 30 40, 70 78, 110 52 S 170 38, 198 56"/><path pathLength="1" d="M22 88 C 70 72, 130 92, 186 78"/>', circle: '<path pathLength="1" d="M104 8 C 40 4, 4 26, 8 48 C 12 72, 70 82, 124 78 C 176 74, 198 54, 192 32 C 186 12, 136 2, 86 8 C 66 11, 50 16, 42 22"/>' };
+    qa(".hd").forEach(s => { if (q(".hd-svg", s)) return; const k = s.classList.contains("hd-circle") ? "circle" : "under"; s.insertAdjacentHTML("beforeend", `<svg class="hd-svg" viewBox="0 0 200 ${k === "circle" ? 86 : 100}" preserveAspectRatio="none" aria-hidden="true">${HD[k]}</svg>`); });
+    const seps = qa(".doodle-sep, .hd");
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.4 }); seps.forEach(e => io.observe(e)); } else seps.forEach(e => e.classList.add("in"));
+
+    /* Mascota: postura y sitio al azar en cada carga, sin repetir la última combinación de la sesión */
+    const MC = MASCOTA_CFG, OFF = "ruta16-mascota-oculta", KEY = "ruta16-mascota-ultima";
+    const tog = q("#mascot-toggle");
+    const hiddenByUser = () => { try { return localStorage.getItem(OFF) === "1"; } catch (e) { return false; } };
+    const syncTog = () => { if (tog) { tog.textContent = hiddenByUser() ? "Mostrar la mascota" : "Ocultar la mascota"; tog.setAttribute("aria-pressed", String(hiddenByUser())); } };
+    syncTog();
+    if (!MC || !MC.activa || typeof TravelMascot === "undefined") { if (tog) tog.closest("li").hidden = true; return; }
+    let inst = null, curKey = null; const chosen = {}, retry = {};
+    const scale = () => innerWidth < 700 ? MC.escala.movil : innerWidth < 1100 ? MC.escala.tableta : MC.escala.escritorio;
+    const viewKey = () => !isApp() ? "inicio" : state.sel ? "ficha" : "lista";
+    const def = id => MC.posturas[id] || MC.huevosPascua[id];
+    const contactOf = d => d.colgante ? "colgante" : (d.pose.contact || "pies");
+    const ss = { get: () => { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } }, set: v => { try { sessionStorage.setItem(KEY, v); } catch (e) { /* sin almacenamiento */ } } };
+    const wpick = arr => { const tot = arr.reduce((s, x) => s + (x.peso || 1), 0); let r = Math.random() * tot; for (const x of arr) { r -= x.peso || 1; if (r <= 0) return x; } return arr[arr.length - 1]; };
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const BLOCK = "a,button,input,select,textarea,label,summary,h1,h2,h3,h4,p,li,img,.card,.rc,.tp,.cfi b,.cfi span,.maplegend,.maptools,.mapseg,.pts-f,.hl,.tabs,.crumbs,.dt-acts,.cats,.note,.rail-nav,#map,.fab-map,.totop,.pt-search";
+    function fits(r0, anchor, host) {
+      const r = { left: r0.left, right: r0.right, top: r0.top, bottom: r0.bottom - 6, width: r0.width }; // los pies pueden apoyarse en un borde
+      const vw = document.documentElement.clientWidth; if (r.left < 4 || r.right > vw - 4 || !r.width) return false;
+      const sp = host.closest(".panel.right"); if (sp) { const b = sp.getBoundingClientRect(); if (r.left < b.left + 2 || r.right > b.right - 2) return false; }
+      for (const e of qa(BLOCK)) {
+        if (e === anchor || e.contains(anchor) || e.closest(".mascota") || e.offsetParent === null) continue;
+        const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
+        if (r.left < b.right - 3 && r.right > b.left + 3 && r.top < b.bottom - 3 && r.bottom > b.top + 3) return false;
+      }
+      return true;
+    }
+    function placeAt(a, poseId, xf, flag) {
+      const anchor = q(a.ancla), d = def(poseId); if (!anchor || !d || anchor.offsetParent === null) return null;
+      if (a.minAncho && innerWidth < a.minAncho) return null;
+      const host = a.contenedor ? anchor.closest(a.contenedor) : anchor; if (!host) return null;
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      const ar = anchor.getBoundingClientRect(), hr = host.getBoundingClientRect();
+      const ly = a.linea === "arriba" ? (a.dy || 0) : a.linea === "abajo" ? ar.height + (a.dy || 0) : ar.height - 17;
+      const x = ar.left - hr.left - host.clientLeft + ar.width * xf, y = ar.top - hr.top - host.clientTop + ly;
+      const pose = Object.assign({}, d.pose, flag ? { flagText: flag } : {}); pose.f = ar.left + ar.width * xf > innerWidth / 2 ? -1 : 1;
+      const m = TravelMascot.mount({ x, y, pose, poseId, cfg: MC, scale: scale(), ink: a.tinta || "dark", clip: !!d.recorte, floor: !!a.suelo, reactions: d.reacciones, autonomas: d.autonomas, near: d.cerca, quiet: !!state.family,
+        label: "Mascota de Ruta16, " + d.nombre.toLowerCase() + ". Es decoración: si la pulsáis, reacciona." });
+      host.appendChild(m.el);
+      if (!fits(m.rect(), anchor, host)) { m.destroy(); return null; }
+      requestAnimationFrame(() => m.el.classList.add("in"));
+      return m;
+    }
+    function choose(view) {
+      const list = MC.ubicaciones.filter(u => u.vista === view); if (!list.length) return null;
+      const last = ss.get();
+      for (let i = 0; i < 30; i++) {
+        const a = wpick(list), poses = view === "ficha" ? (MC.contextos.ficha[state.tab] || a.posturas) : a.posturas;
+        let poseId = pick(poses), flag = null;
+        if (Math.random() < MC.huevos.probabilidad) {
+          const kinds = new Set(a.posturas.map(p => contactOf(def(p) || { pose: {} })));
+          const eggs = Object.keys(MC.huevosPascua).filter(k => { const e = MC.huevosPascua[k]; if (e.soloFicha && view !== "ficha") return false; const c = contactOf(e); return c === "colgante" ? kinds.has("manos") : kinds.has(c); });
+          if (eggs.length) { poseId = pick(eggs); if (poseId === "bandera" && state.sel) flag = DEST[state.sel].country; }
+        }
+        const combo = view + "|" + a.id + "|" + poseId; if (combo === last && i < 25) continue;
+        const xf = a.x[0] + Math.random() * (a.x[1] - a.x[0]), m = placeAt(a, poseId, xf, flag);
+        if (m) { ss.set(combo); return { m, aid: a.id, poseId, xf, flag }; }
+      }
+      return null;
+    }
+    function hide() { if (inst) inst.destroy(); inst = null; curKey = null; }
+    function show(force) {
+      if (hiddenByUser() || state.family) { hide(); return; }
+      const v = viewKey(), key = v === "ficha" ? "ficha|" + state.sel + "|" + state.tab : v;
+      if (!force && curKey === key && inst && document.body.contains(inst.el)) return;
+      hide(); const prev = chosen[key];
+      if (prev) { const a = MC.ubicaciones.find(u => u.id === prev.aid), m = a && placeAt(a, prev.poseId, prev.xf, prev.flag); if (m) { inst = m; curKey = key; return; } }
+      const c = choose(v); if (c) { inst = c.m; curKey = key; chosen[key] = c; }
+      if (!c && (retry[key] || 0) < 2) { retry[key] = (retry[key] || 0) + 1; later(1600); }
+    }
+    let tmr = 0; const later = (ms, force) => { clearTimeout(tmr); tmr = setTimeout(() => show(force), ms); };
+    later(1500);
+    new MutationObserver(() => later(700)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(() => later(300)).observe(q("#results"), { childList: true });
+    let rw = innerWidth; window.addEventListener("resize", () => { if (Math.abs(innerWidth - rw) < 40) return; rw = innerWidth; hide(); later(450, true); });
+    if (tog) tog.addEventListener("click", () => { try { localStorage.setItem(OFF, hiddenByUser() ? "0" : "1"); } catch (e) { /* sin almacenamiento */ } syncTog(); if (hiddenByUser()) hide(); else show(true); });
   })();
   if (hadSaved) { $("#cover-resume").hidden = false; $("#cover-resume").addEventListener("click", () => { closeCover(); }); $("#cover-go").textContent = "Cambiar grupo y planes"; }
   setTimeout(() => { try { $("#cover-go").focus({ preventScroll: true }); } catch (e) { /* nada */ } }, 50);
