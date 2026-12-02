@@ -200,3 +200,4 @@ Una entrada por sesión de trabajo: qué se hizo, qué se aprendió y qué queda
 - **02/12 — D-45:** investigación de funciones de apps de viaje (informe en `reports/`), votación del grupo, «Mi viaje» con maleta compartida, cuentas, «llegamos bien», tarjeta de emergencia con fuentes, cuenta atrás y calendario .ics, y mascota más divertida (arrastrar, bailar, reacciones a la web). Pruebas sin errores. Fusionado con `main` y publicado en Netlify y en el artefacto.
 
 - **02/12 — D-46:** fotos en alta calidad (39, una por destino, WebP de 1200-1680 px desde Wikimedia Commons con créditos). Cambiadas Lisboa, Londres, Jerez y Cracovia; añadidas las de los diez destinos que no tenían. Destinos revisados: fotos, nombres, países y coordenadas correctos. Rama `fotos-hd`.
+- **02/12:** `fotos-hd` fusionada con `main` y publicada en Netlify y en el artefacto.
