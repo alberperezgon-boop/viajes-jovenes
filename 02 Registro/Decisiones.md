@@ -451,3 +451,23 @@ Cada decisión dice quién la tomó, con qué evidencia y qué la haría cambiar
 - **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado). Recorrido con guardar, votar, maleta, cuentas, durante el viaje, arrastrar la mascota y el secreto. Escritorio, tableta y móvil sin desbordes.
 - **Sin comprobar a ojo:** la descarga del .ics en el artefacto (puede que el visor la bloquee; en la web de Netlify sí funciona) y las animaciones al pasar el ratón.
 - Fusionado con `main` (incluye D-44) y publicado.
+
+## D-46. Fotos en alta calidad y revisión de destinos (02/12/2026)
+
+- **Alberto:** actualizar las imágenes a otras de mayor calidad y revisar si los destinos están bien.
+- **Antes:** 29 fotos a 960 px (se veían borrosas en la portada a pantalla completa). Diez destinos no tenían foto: Barcelona, Madrid, Valencia, Málaga, Milán, Venecia, Múnich, Viena, Budapest y Atenas.
+- **Ahora:** 39 fotos, una por destino, todas de Wikimedia Commons con autor y licencia libre (CC BY, CC BY-SA o CC0) en cada ficha.
+  - Tamaño: 1680 px las de la portada y 1200 px el resto.
+  - Formato: WebP, convertidas con Chrome (sin instalar nada). Pesan 7,2 MB en total.
+  - Se descargaron de las versiones grandes de los mismos archivos de Commons.
+- **Fotos cambiadas:**
+  - **Lisboa:** la original solo tenía 1.349 px; ahora es otro tranvía 28 en Alfama, de Ingo Mehling.
+  - **Londres y Jerez:** eran panorámicas muy alargadas; ahora son el Tower Bridge y la catedral de Jerez.
+  - **Cracovia:** eran unos bloques de pisos; ahora son los soportales de la Lonja de los Paños.
+- **Fotos nuevas:** las de los diez destinos que no tenían. Se eligieron entre «Quality images» de Commons y se miraron una a una; una búsqueda de «Barcelona» devolvía fotos de Hong Kong y se descartó.
+- **Destinos revisados:**
+  - Las 39 fotos se comprobaron a ojo en una hoja de contactos: cada una es de su ciudad.
+  - Nombre, país y coordenadas de los 39 destinos son correctos.
+- La página pasa de 5,9 MB a 10,3 MB: por debajo del límite del artefacto (16 MB), pero tarda algo más en cargar.
+- **Comprobado:** `check.mjs` y `cdp-check.mjs` sin errores (solo el aviso del conector de vuelos apagado); escritorio y móvil sin desbordes.
+- Rama `fotos-hd`.

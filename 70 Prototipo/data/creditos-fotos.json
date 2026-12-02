@@ -90,10 +90,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Huelva_(Spain)_(41302627111)_(cropped).jpg"
  },
  "jerez": {
-  "pos": "center center",
-  "by": "Annie and Andrew",
-  "lic": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:(Jerez_de_la_Frontera)_DSC_0560_(6271831479)_(cropped).jpg"
+  "pos": "center 40%",
+  "by": "Uwe Aranas (CEphoto)",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jerez_Spain_Catedral-de-San-Salvador-01.jpg"
  },
  "cordoba": {
   "pos": "center center",
@@ -138,9 +138,69 @@
   "page": "https://commons.wikimedia.org/wiki/File:San_Nicolas_from_Alhambra_Granada_Spain.jpg"
  },
  "cracovia": {
-  "pos": "center center",
+  "pos": "center 60%",
   "by": "Igor123121",
-  "lic": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Multi-family_housing_along_Krakowska_Street,_Kazimierz,_Krak%C3%B3w,_Poland.jpg"
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall,_Caf%C3%A9_Noworolski,_3_Main_Market_square,_Old_Town,_Krak%C3%B3w,_Poland.jpg"
+ },
+ "valencia": {
+  "pos": "center 55%",
+  "by": "Diego Delso",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Hemisf%C3%A9rico,_Ciudad_de_las_Artes_y_las_Ciencias,_Valencia,_Espa%C3%B1a,_2014-06-29,_DD_37.JPG"
+ },
+ "milan": {
+  "pos": "center 45%",
+  "by": "Jakub Hałun",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5266.jpg"
+ },
+ "venecia": {
+  "pos": "center 60%",
+  "by": "Wolfgang Moroder",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg"
+ },
+ "viena": {
+  "pos": "50% 80%",
+  "by": "Dietmar Rabich",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wien,_Stephansdom_--_2018_--_3292.jpg"
+ },
+ "atenas": {
+  "pos": "center 55%",
+  "by": "A. Savin",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg"
+ },
+ "madrid": {
+  "pos": "center 55%",
+  "by": "Carlos Delgado",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Madrid_-_01.jpg"
+ },
+ "malaga": {
+  "pos": "center 40%",
+  "by": "Diego Delso",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Encarnaci%C3%B3n,_M%C3%A1laga,_Espa%C3%B1a,_2023-05-19,_DD_18.jpg"
+ },
+ "munich": {
+  "pos": "center 45%",
+  "by": "Steffen Flor",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_M%C3%BCnchen_2018.jpg"
+ },
+ "budapest": {
+  "pos": "center 55%",
+  "by": "Godot13",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg"
+ },
+ "barcelona": {
+  "pos": "center 45%",
+  "by": "Bernard Gagnon",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_02.jpg"
  }
 }
