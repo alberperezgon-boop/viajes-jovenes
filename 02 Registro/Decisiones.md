@@ -506,4 +506,4 @@ Cada decisión dice quién la tomó, con qué evidencia y qué la haría cambiar
   - transición entre diapositivas.
   - Respeta «reducir movimiento».
 - **Manejo:** flechas, espacio o clic para avanzar; deslizar en el móvil; N para las notas del orador (el guion de cada diapositiva); F para pantalla completa; #d1…#d14 para enlazar una diapositiva.
-- **Pendiente del equipo:** el correo de contacto en la última diapositiva (ahora pone [correo del proyecto]).
+- **Contacto** en la última diapositiva: el correo que dio Alberto.
